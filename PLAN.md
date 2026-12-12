@@ -218,6 +218,14 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ---
 
+## Phase 8 bis — Demandes après les premiers essais
+
+- [ ] L'enfant consomme son temps d'écran (sessions, compte à rebours, solde du jour).
+- [ ] Coup de pouce : le parent ajoute des cercles à la main, et peut les annuler.
+- [ ] Bouton « Défis » sur la carte de chaque enfant du tableau de bord.
+
+---
+
 ## Phase 9 — Finitions et release v1.0
 
 - [ ] Accessibilité : contraste AA, focus visibles, zones tactiles ≥ 48 px, audit Lighthouse.

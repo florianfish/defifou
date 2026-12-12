@@ -86,13 +86,17 @@ L'app est **open source** et auto-hébergeable.
 - **Plancher de palier** : une fois atteint, un cercle auquel le parent a associé une récompense devient un plancher. L'enfant ne redescend jamais en dessous (ex. après avoir atteint 50, il reste à 50 ou plus). Sans palier atteint, le plancher est 0.
 - La décroissance s'arrête dès qu'un défi est validé.
 - Calcul à la volée à partir de l'historique (pas de tâche planifiée), sur le fuseau du foyer.
+- **Coup de pouce du parent** : le parent peut ajouter des cercles à la main (+1 à +100, avec un motif facultatif), et annuler un ajout. Ces points comptent pour le niveau, les rangs et les paliers, mais ni pour la série ni pour arrêter la décroissance. L'enfant voit le coup de pouce et son motif.
 - Un défi est rattaché au **jour où l'enfant l'a déclaré**, pas au jour de sa validation. Un parent qui valide en retard ne pénalise donc pas l'enfant.
 
 ### 4.6 Récompenses
 
 - **Temps d'écran du jour** : chaque défi validé rapporte X minutes selon sa difficulté (par défaut 10, 15 ou 20 min), avec un **plafond journalier** fixé par le parent.
   - Le temps n'est **pas cumulable** : il repart à 0 chaque jour.
-  - Il est **affiché uniquement** (« Aujourd'hui tu as gagné 45 min ») et le parent l'applique lui-même. Aucune intégration avec Temps d'écran ou Family Link.
+  - Seuls les défis **validés** comptent ; un défi en attente ne rapporte encore rien.
+  - L'enfant **consomme** son temps dans l'app : il choisit une durée (au plus son solde du jour) et un compte à rebours plein écran démarre. S'il arrête avant la fin, seules les minutes utilisées (arrondies à la minute supérieure) sont décomptées. Une seule session à la fois.
+  - Le parent voit, par enfant, le temps gagné, utilisé et restant du jour.
+  - C'est **sur l'honneur** : l'app ne bloque pas l'appareil. Aucune intégration avec Temps d'écran ou Family Link.
 - **Récompenses de palier** : le parent associe librement une récompense à certains cercles (ex. cercle 50 : choisir le dessert ; cercle 100 : sortie cinéma). Elles se débloquent quand le cercle est atteint pour la première fois, et le parent les marque comme « remises ».
 
 ## 5. Parcours principaux
@@ -146,6 +150,8 @@ L'app est **open source** et auto-hébergeable.
 | F15 | Minuteur visuel                                                       | Should   |
 | F16 | Historique par enfant (calendrier des défis, courbe des cercles)      | Should   |
 | F17 | Animations de célébration                                             | Must     |
+| F18 | Consommation du temps d'écran par l'enfant (compte à rebours)         | Must     |
+| F19 | Coup de pouce : le parent ajoute des cercles à la main                | Should   |
 
 ## 7. Exigences non fonctionnelles
 
@@ -212,6 +218,8 @@ L'app est **open source** et auto-hébergeable.
 | Noms des cercles    | 11 rangs nommés, tous les 100 cercles (noms provisoires)                         | §4.3 |
 | Licence             | AGPL-3.0                                                                         | §7   |
 | Framework           | TanStack Start plutôt que Next.js (natif sur Cloudflare, sans Vercel)            | §8   |
+| Temps d'écran       | Consommé dans l'app par l'enfant, sur l'honneur, solde remis à zéro chaque jour | §4.6 |
+| Coup de pouce       | Le parent peut ajouter des cercles à la main, sans effet sur la série            | §4.5 |
 
 ## 12. Questions ouvertes
 
