@@ -26,6 +26,7 @@ import { Route as ParentEnfantsChildIdRouteImport } from './routes/parent/enfant
 import { Route as ParentEnfantsNouveauRouteImport } from './routes/parent/enfants/nouveau'
 import { Route as ParentValiderCompletionIdRouteImport } from './routes/parent/valider/$completionId'
 import { Route as ParentEnfantsChildIdProgressionRouteImport } from './routes/parent/enfants/$childId_.progression'
+import { Route as ParentEnfantsChildIdReglagesRouteImport } from './routes/parent/enfants/$childId_/reglages'
 import { Route as ParentEnfantsChildIdDefisIndexRouteImport } from './routes/parent/enfants/$childId_/defis/index'
 import { Route as ParentEnfantsChildIdDefisChallengeIdRouteImport } from './routes/parent/enfants/$childId_/defis/$challengeId'
 import { Route as ParentEnfantsChildIdDefisBibliothequeRouteImport } from './routes/parent/enfants/$childId_/defis/bibliotheque'
@@ -118,6 +119,12 @@ const ParentEnfantsChildIdProgressionRoute =
     path: '/enfants/$childId/progression',
     getParentRoute: () => ParentRouteRoute,
   } as any)
+const ParentEnfantsChildIdReglagesRoute =
+  ParentEnfantsChildIdReglagesRouteImport.update({
+    id: '/enfants/$childId_/reglages',
+    path: '/enfants/$childId/reglages',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
 const ParentEnfantsChildIdDefisIndexRoute =
   ParentEnfantsChildIdDefisIndexRouteImport.update({
     id: '/enfants/$childId_/defis/',
@@ -161,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/valider/$completionId': typeof ParentValiderCompletionIdRoute
   '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId/reglages': typeof ParentEnfantsChildIdReglagesRoute
   '/parent/enfants/$childId/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
   '/parent/enfants/$childId/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
   '/parent/enfants/$childId/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
@@ -182,6 +190,7 @@ export interface FileRoutesByTo {
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/valider/$completionId': typeof ParentValiderCompletionIdRoute
   '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId/reglages': typeof ParentEnfantsChildIdReglagesRoute
   '/parent/enfants/$childId/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
   '/parent/enfants/$childId/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
   '/parent/enfants/$childId/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
@@ -206,6 +215,7 @@ export interface FileRoutesById {
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/valider/$completionId': typeof ParentValiderCompletionIdRoute
   '/parent/enfants/$childId_/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId_/reglages': typeof ParentEnfantsChildIdReglagesRoute
   '/parent/enfants/$childId_/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
   '/parent/enfants/$childId_/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
   '/parent/enfants/$childId_/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/parent/enfants/nouveau'
     | '/parent/valider/$completionId'
     | '/parent/enfants/$childId/progression'
+    | '/parent/enfants/$childId/reglages'
     | '/parent/enfants/$childId/defis/$challengeId'
     | '/parent/enfants/$childId/defis/bibliotheque'
     | '/parent/enfants/$childId/defis/nouveau'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/parent/enfants/nouveau'
     | '/parent/valider/$completionId'
     | '/parent/enfants/$childId/progression'
+    | '/parent/enfants/$childId/reglages'
     | '/parent/enfants/$childId/defis/$challengeId'
     | '/parent/enfants/$childId/defis/bibliotheque'
     | '/parent/enfants/$childId/defis/nouveau'
@@ -275,6 +287,7 @@ export interface FileRouteTypes {
     | '/parent/enfants/nouveau'
     | '/parent/valider/$completionId'
     | '/parent/enfants/$childId_/progression'
+    | '/parent/enfants/$childId_/reglages'
     | '/parent/enfants/$childId_/defis/$challengeId'
     | '/parent/enfants/$childId_/defis/bibliotheque'
     | '/parent/enfants/$childId_/defis/nouveau'
@@ -414,6 +427,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentEnfantsChildIdProgressionRouteImport
       parentRoute: typeof ParentRouteRoute
     }
+    '/parent/enfants/$childId_/reglages': {
+      id: '/parent/enfants/$childId_/reglages'
+      path: '/enfants/$childId/reglages'
+      fullPath: '/parent/enfants/$childId/reglages'
+      preLoaderRoute: typeof ParentEnfantsChildIdReglagesRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
     '/parent/enfants/$childId_/defis/': {
       id: '/parent/enfants/$childId_/defis/'
       path: '/enfants/$childId/defis'
@@ -465,6 +485,7 @@ interface ParentRouteRouteChildren {
   ParentEnfantsNouveauRoute: typeof ParentEnfantsNouveauRoute
   ParentValiderCompletionIdRoute: typeof ParentValiderCompletionIdRoute
   ParentEnfantsChildIdProgressionRoute: typeof ParentEnfantsChildIdProgressionRoute
+  ParentEnfantsChildIdReglagesRoute: typeof ParentEnfantsChildIdReglagesRoute
   ParentEnfantsChildIdDefisChallengeIdRoute: typeof ParentEnfantsChildIdDefisChallengeIdRoute
   ParentEnfantsChildIdDefisBibliothequeRoute: typeof ParentEnfantsChildIdDefisBibliothequeRoute
   ParentEnfantsChildIdDefisNouveauRoute: typeof ParentEnfantsChildIdDefisNouveauRoute
@@ -479,6 +500,7 @@ const ParentRouteRouteChildren: ParentRouteRouteChildren = {
   ParentEnfantsNouveauRoute: ParentEnfantsNouveauRoute,
   ParentValiderCompletionIdRoute: ParentValiderCompletionIdRoute,
   ParentEnfantsChildIdProgressionRoute: ParentEnfantsChildIdProgressionRoute,
+  ParentEnfantsChildIdReglagesRoute: ParentEnfantsChildIdReglagesRoute,
   ParentEnfantsChildIdDefisChallengeIdRoute:
     ParentEnfantsChildIdDefisChallengeIdRoute,
   ParentEnfantsChildIdDefisBibliothequeRoute:

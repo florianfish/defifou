@@ -223,6 +223,8 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 - [x] L'enfant consomme son temps d'écran (sessions, compte à rebours, solde du jour).
 - [x] Coup de pouce : le parent ajoute des cercles à la main, et peut les annuler.
 - [x] Bouton « Défis » sur la carte de chaque enfant du tableau de bord.
+- [x] Carte enfant avec ses points ; la carte ouvre la page de l'enfant (chiffres, dernières activités, courbe, coup de pouce, récompenses) avec un accès direct à ses défis.
+- [x] Réglages de l'enfant (prénom, avatar, appareils, archivage) derrière un engrenage ; l'ancienne page « Progression » redirige vers la page de l'enfant.
 
 ---
 

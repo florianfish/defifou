@@ -542,5 +542,72 @@
   "bonus_gift_generic_one": "Tes parents t'ont offert +1 cercle",
   "bonus_gift_generic_many": "Tes parents t'ont offert +{count} cercles",
   "bonus_gift_reason": "« {reason} »",
-  "bonus_gifts_label": "Cadeaux de tes parents"
+  "bonus_gifts_label": "Cadeaux de tes parents",
+  "parent_card_open": "Voir {name}",
+  "parent_card_points": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "point",
+        "countPlural=other": "points"
+      }
+    }
+  ],
+  "child_home_back": "Tous les enfants",
+  "child_home_settings": "Réglages de {name}",
+  "child_home_points": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "point",
+        "countPlural=other": "points"
+      }
+    }
+  ],
+  "child_home_challenges": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Voir ses défis ({count} actif)",
+        "countPlural=other": "Voir ses défis ({count} actifs)"
+      }
+    }
+  ],
+  "child_home_challenges_plain": "Voir ses défis",
+  "child_home_stats_title": "En chiffres",
+  "child_home_stat_streak": "Série",
+  "child_home_stat_streak_value": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} jour",
+        "countPlural=other": "{count} jours"
+      }
+    }
+  ],
+  "child_home_stat_validated": "Défis réussis",
+  "child_home_stat_screen": "Écran restant",
+  "child_home_stat_screen_value": "{minutes} min",
+  "child_home_stat_record": "Record",
+  "child_home_stat_record_value": "Cercle {max}",
+  "activity_title": "Dernières activités",
+  "activity_empty": "Rien pour l'instant. Les défis déclarés par {name} apparaîtront ici.",
+  "activity_pending": "À valider",
+  "activity_validated": "Validé",
+  "activity_refused": "Pas validé",
+  "activity_points": "+{count} pts",
+  "activity_improvised": "Défi improvisé",
+  "activity_bonus_by": "Coup de pouce de {name}",
+  "activity_bonus": "Coup de pouce",
+  "activity_screen": "Temps d'écran utilisé",
+  "activity_screen_running": "Temps d'écran en cours",
+  "activity_screen_minutes": "{minutes} min",
+  "activity_error": "Les activités sont indisponibles pour le moment.",
+  "child_settings_title": "Réglages de {name}",
+  "child_settings_back": "Retour à {name}",
+  "child_settings_profile": "Prénom et avatar"
 }

@@ -11,7 +11,11 @@ export function AvatarPicker({
   onChange: (avatar: ChildAvatar) => void
 }) {
   return (
-    <div role="radiogroup" aria-label={m.child_avatar_label()} className="grid grid-cols-4 gap-3">
+    <div
+      role="radiogroup"
+      aria-label={m.child_avatar_label()}
+      className="grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-8"
+    >
       {CHILD_AVATARS.map((avatar) => {
         const selected = avatar === value
         return (

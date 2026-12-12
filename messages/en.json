@@ -542,5 +542,72 @@
   "bonus_gift_generic_one": "Your parents gave you +1 circle",
   "bonus_gift_generic_many": "Your parents gave you +{count} circles",
   "bonus_gift_reason": "“{reason}”",
-  "bonus_gifts_label": "Gifts from your parents"
+  "bonus_gifts_label": "Gifts from your parents",
+  "parent_card_open": "Open {name}",
+  "parent_card_points": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "point",
+        "countPlural=other": "points"
+      }
+    }
+  ],
+  "child_home_back": "All children",
+  "child_home_settings": "{name}'s settings",
+  "child_home_points": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "point",
+        "countPlural=other": "points"
+      }
+    }
+  ],
+  "child_home_challenges": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "See their challenges ({count} active)",
+        "countPlural=other": "See their challenges ({count} active)"
+      }
+    }
+  ],
+  "child_home_challenges_plain": "See their challenges",
+  "child_home_stats_title": "In numbers",
+  "child_home_stat_streak": "Streak",
+  "child_home_stat_streak_value": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} day",
+        "countPlural=other": "{count} days"
+      }
+    }
+  ],
+  "child_home_stat_validated": "Challenges done",
+  "child_home_stat_screen": "Screen time left",
+  "child_home_stat_screen_value": "{minutes} min",
+  "child_home_stat_record": "Record",
+  "child_home_stat_record_value": "Circle {max}",
+  "activity_title": "Latest activity",
+  "activity_empty": "Nothing yet. Challenges {name} declares will show up here.",
+  "activity_pending": "To review",
+  "activity_validated": "Approved",
+  "activity_refused": "Not approved",
+  "activity_points": "+{count} pts",
+  "activity_improvised": "Improvised challenge",
+  "activity_bonus_by": "Boost from {name}",
+  "activity_bonus": "Boost",
+  "activity_screen": "Screen time used",
+  "activity_screen_running": "Screen time running",
+  "activity_screen_minutes": "{minutes} min",
+  "activity_error": "Activity is unavailable right now.",
+  "child_settings_title": "{name}'s settings",
+  "child_settings_back": "Back to {name}",
+  "child_settings_profile": "Name and avatar"
 }
