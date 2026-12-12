@@ -22,7 +22,7 @@
     "size": "node scripts/check-size.mjs",
     "db:studio": "drizzle-kit studio",
     "db:reset:local": "rm -rf .wrangler/state/v3/d1 && pnpm db:migrate:local",
-    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide"
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --output-structure message-modules"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",

@@ -14,6 +14,9 @@ export default defineConfig({
       project: './project.inlang',
       outdir: './src/paraglide',
       strategy: ['baseLocale'],
+      // Sortie physique identique à `pnpm i18n` : le serveur de dev et les contrôles
+      // (typecheck, build) écrivent alors les mêmes fichiers sans se gêner.
+      outputStructure: 'message-modules',
     }),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tailwindcss(),
