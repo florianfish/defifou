@@ -10,14 +10,37 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as InscriptionRouteImport } from './routes/inscription'
+import { Route as ParentRouteRouteImport } from './routes/parent/route'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as EnfantIndexRouteImport } from './routes/enfant/index'
+import { Route as InvitationTokenRouteImport } from './routes/invitation/$token'
 import { Route as ParentIndexRouteImport } from './routes/parent/index'
+import { Route as ParentBienvenueRouteImport } from './routes/parent/bienvenue'
+import { Route as ParentReglagesRouteImport } from './routes/parent/reglages'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ParentEnfantsChildIdRouteImport } from './routes/parent/enfants/$childId'
+import { Route as ParentEnfantsNouveauRouteImport } from './routes/parent/enfants/nouveau'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentRouteRoute = ParentRouteRouteImport.update({
+  id: '/parent',
+  path: '/parent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -30,52 +53,142 @@ const EnfantIndexRoute = EnfantIndexRouteImport.update({
   path: '/enfant/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ParentIndexRoute = ParentIndexRouteImport.update({
-  id: '/parent/',
-  path: '/parent/',
+const InvitationTokenRoute = InvitationTokenRouteImport.update({
+  id: '/invitation/$token',
+  path: '/invitation/$token',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ParentIndexRoute = ParentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ParentRouteRoute,
+} as any)
+const ParentBienvenueRoute = ParentBienvenueRouteImport.update({
+  id: '/bienvenue',
+  path: '/bienvenue',
+  getParentRoute: () => ParentRouteRoute,
+} as any)
+const ParentReglagesRoute = ParentReglagesRouteImport.update({
+  id: '/reglages',
+  path: '/reglages',
+  getParentRoute: () => ParentRouteRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentEnfantsChildIdRoute = ParentEnfantsChildIdRouteImport.update({
+  id: '/enfants/$childId',
+  path: '/enfants/$childId',
+  getParentRoute: () => ParentRouteRoute,
+} as any)
+const ParentEnfantsNouveauRoute = ParentEnfantsNouveauRouteImport.update({
+  id: '/enfants/nouveau',
+  path: '/enfants/nouveau',
+  getParentRoute: () => ParentRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/parent': typeof ParentRouteRouteWithChildren
+  '/connexion': typeof ConnexionRoute
+  '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
+  '/invitation/$token': typeof InvitationTokenRoute
+  '/parent/bienvenue': typeof ParentBienvenueRoute
+  '/parent/reglages': typeof ParentReglagesRoute
   '/enfant/': typeof EnfantIndexRoute
   '/parent/': typeof ParentIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
+  '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connexion': typeof ConnexionRoute
+  '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
+  '/invitation/$token': typeof InvitationTokenRoute
+  '/parent/bienvenue': typeof ParentBienvenueRoute
+  '/parent/reglages': typeof ParentReglagesRoute
   '/enfant': typeof EnfantIndexRoute
   '/parent': typeof ParentIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
+  '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/parent': typeof ParentRouteRouteWithChildren
+  '/connexion': typeof ConnexionRoute
+  '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
+  '/invitation/$token': typeof InvitationTokenRoute
+  '/parent/bienvenue': typeof ParentBienvenueRoute
+  '/parent/reglages': typeof ParentReglagesRoute
   '/enfant/': typeof EnfantIndexRoute
   '/parent/': typeof ParentIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
+  '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/health' | '/enfant/' | '/parent/' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/parent'
+    | '/connexion'
+    | '/inscription'
+    | '/api/health'
+    | '/invitation/$token'
+    | '/parent/bienvenue'
+    | '/parent/reglages'
+    | '/enfant/'
+    | '/parent/'
+    | '/api/auth/$'
+    | '/parent/enfants/$childId'
+    | '/parent/enfants/nouveau'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/health' | '/enfant' | '/parent' | '/api/auth/$'
-  id: '__root__' | '/' | '/api/health' | '/enfant/' | '/parent/' | '/api/auth/$'
+  to:
+    | '/'
+    | '/connexion'
+    | '/inscription'
+    | '/api/health'
+    | '/invitation/$token'
+    | '/parent/bienvenue'
+    | '/parent/reglages'
+    | '/enfant'
+    | '/parent'
+    | '/api/auth/$'
+    | '/parent/enfants/$childId'
+    | '/parent/enfants/nouveau'
+  id:
+    | '__root__'
+    | '/'
+    | '/parent'
+    | '/connexion'
+    | '/inscription'
+    | '/api/health'
+    | '/invitation/$token'
+    | '/parent/bienvenue'
+    | '/parent/reglages'
+    | '/enfant/'
+    | '/parent/'
+    | '/api/auth/$'
+    | '/parent/enfants/$childId'
+    | '/parent/enfants/nouveau'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ParentRouteRoute: typeof ParentRouteRouteWithChildren
+  ConnexionRoute: typeof ConnexionRoute
+  InscriptionRoute: typeof InscriptionRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  InvitationTokenRoute: typeof InvitationTokenRoute
   EnfantIndexRoute: typeof EnfantIndexRoute
-  ParentIndexRoute: typeof ParentIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -86,6 +199,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent': {
+      id: '/parent'
+      path: '/parent'
+      fullPath: '/parent'
+      preLoaderRoute: typeof ParentRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -102,12 +236,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnfantIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invitation/$token': {
+      id: '/invitation/$token'
+      path: '/invitation/$token'
+      fullPath: '/invitation/$token'
+      preLoaderRoute: typeof InvitationTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parent/': {
       id: '/parent/'
-      path: '/parent'
+      path: '/'
       fullPath: '/parent/'
       preLoaderRoute: typeof ParentIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/bienvenue': {
+      id: '/parent/bienvenue'
+      path: '/bienvenue'
+      fullPath: '/parent/bienvenue'
+      preLoaderRoute: typeof ParentBienvenueRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/reglages': {
+      id: '/parent/reglages'
+      path: '/reglages'
+      fullPath: '/parent/reglages'
+      preLoaderRoute: typeof ParentReglagesRouteImport
+      parentRoute: typeof ParentRouteRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -116,14 +271,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent/enfants/$childId': {
+      id: '/parent/enfants/$childId'
+      path: '/enfants/$childId'
+      fullPath: '/parent/enfants/$childId'
+      preLoaderRoute: typeof ParentEnfantsChildIdRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/enfants/nouveau': {
+      id: '/parent/enfants/nouveau'
+      path: '/enfants/nouveau'
+      fullPath: '/parent/enfants/nouveau'
+      preLoaderRoute: typeof ParentEnfantsNouveauRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
   }
 }
 
+interface ParentRouteRouteChildren {
+  ParentBienvenueRoute: typeof ParentBienvenueRoute
+  ParentReglagesRoute: typeof ParentReglagesRoute
+  ParentIndexRoute: typeof ParentIndexRoute
+  ParentEnfantsChildIdRoute: typeof ParentEnfantsChildIdRoute
+  ParentEnfantsNouveauRoute: typeof ParentEnfantsNouveauRoute
+}
+
+const ParentRouteRouteChildren: ParentRouteRouteChildren = {
+  ParentBienvenueRoute: ParentBienvenueRoute,
+  ParentReglagesRoute: ParentReglagesRoute,
+  ParentIndexRoute: ParentIndexRoute,
+  ParentEnfantsChildIdRoute: ParentEnfantsChildIdRoute,
+  ParentEnfantsNouveauRoute: ParentEnfantsNouveauRoute,
+}
+
+const ParentRouteRouteWithChildren = ParentRouteRoute._addFileChildren(
+  ParentRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ParentRouteRoute: ParentRouteRouteWithChildren,
+  ConnexionRoute: ConnexionRoute,
+  InscriptionRoute: InscriptionRoute,
   ApiHealthRoute: ApiHealthRoute,
+  InvitationTokenRoute: InvitationTokenRoute,
   EnfantIndexRoute: EnfantIndexRoute,
-  ParentIndexRoute: ParentIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

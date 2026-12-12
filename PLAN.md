@@ -147,12 +147,12 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ## Phase 3 — Comptes et foyer
 
-- [ ] Inscription et connexion parent (Better Auth, email et mot de passe ; lien magique en option).
-- [ ] Onboarding : création du foyer (nom, fuseau détecté automatiquement).
-- [ ] Invitation du co-parent : lien signé à usage unique, valable 7 jours.
-- [ ] CRUD des enfants : prénom, avatar parmi un set d'emojis ou d'illustrations, archivage.
-- [ ] Réglages du foyer : calibrage, avec bouton « valeurs par défaut ».
-- [ ] `guards.ts` : chaque server function vérifie l'appartenance au foyer. Des tests d'autorisation garantissent qu'un foyer ne voit jamais un autre foyer.
+- [x] Inscription et connexion parent (Better Auth, email et mot de passe ; lien magique en option, non fait).
+- [x] Onboarding : création du foyer (nom, fuseau détecté automatiquement).
+- [x] Invitation du co-parent : lien à usage unique (jeton aléatoire, hash SHA-256 stocké), valable 7 jours.
+- [x] CRUD des enfants : prénom, avatar parmi un set d'emojis ou d'illustrations, archivage.
+- [x] Réglages du foyer : calibrage, avec bouton « valeurs par défaut ».
+- [ ] `guards.ts` : chaque server function vérifie l'appartenance au foyer. Des tests d'autorisation garantissent qu'un foyer ne voit jamais un autre foyer. *(Guards faits et isolation vérifiée de bout en bout ; tests automatisés sur base D1 encore à écrire.)*
 
 ---
 
