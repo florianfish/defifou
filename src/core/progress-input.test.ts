@@ -154,6 +154,29 @@ describe('summarizeProgress', () => {
     expect(summary.timeline.every((t) => t.level === 0)).toBe(true)
   })
 
+  it('compte les coups de pouce des parents dans le niveau, pas dans le temps d’écran', () => {
+    const rows = [validated(0, 1), validated(1, 1)]
+    const without = summarizeProgress({
+      settingsOverrides: null,
+      completions: rows,
+      rewards: [],
+      today: day(1),
+    })
+    const withBonus = summarizeProgress({
+      settingsOverrides: null,
+      completions: rows,
+      rewards: [{ id: 'r1', circle: 5, label: 'Glace', deliveredAt: null }],
+      today: day(1),
+      bonuses: [{ day: day(1), points: 50 }],
+    })
+    expect(without.level).toBe(1)
+    expect(withBonus.level).toBe(without.level + 5)
+    expect(withBonus.streak).toBe(without.streak)
+    expect(withBonus.screenMinutesToday).toBe(without.screenMinutesToday)
+    expect(withBonus.validatedCount).toBe(2)
+    expect(withBonus.rewards[0]?.status).toBe('unlocked')
+  })
+
   it('au rang maximal, il ne reste aucun cercle', () => {
     const rows: CompletionRow[] = []
     for (let i = 0; i < 1000; i++) rows.push(validated(0, 3))
