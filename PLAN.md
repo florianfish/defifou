@@ -222,7 +222,7 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 - [ ] L'enfant consomme son temps d'écran (sessions, compte à rebours, solde du jour).
 - [ ] Coup de pouce : le parent ajoute des cercles à la main, et peut les annuler.
-- [ ] Bouton « Défis » sur la carte de chaque enfant du tableau de bord.
+- [x] Bouton « Défis » sur la carte de chaque enfant du tableau de bord.
 
 ---
 

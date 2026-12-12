@@ -471,5 +471,8 @@
   "today_stat_streak_one": "day in a row",
   "today_stat_streak_many": "days in a row",
   "today_stat_streak_start": "your streak starts with the next challenge",
-  "today_stat_screen": "screen minutes earned today"
+  "today_stat_screen": "screen minutes earned today",
+  "parent_child_challenges": "Challenges",
+  "parent_child_progress": "Progress",
+  "parent_child_profile": "Profile"
 }

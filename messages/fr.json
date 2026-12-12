@@ -471,5 +471,8 @@
   "today_stat_streak_one": "jour de suite",
   "today_stat_streak_many": "jours de suite",
   "today_stat_streak_start": "ta série démarre au prochain défi",
-  "today_stat_screen": "min d'écran gagnées aujourd'hui"
+  "today_stat_screen": "min d'écran gagnées aujourd'hui",
+  "parent_child_challenges": "Défis",
+  "parent_child_progress": "Progression",
+  "parent_child_profile": "Fiche"
 }

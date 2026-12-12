@@ -43,12 +43,8 @@ function Dashboard() {
         ) : (
           <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {children.map((c, i) => (
-              <li key={c.id}>
-                <Link
-                  to="/parent/enfants/$childId"
-                  params={{ childId: c.id }}
-                  className="toy-shadow flex items-center gap-4 rounded-2xl bg-nuage px-4 py-3 transition-transform active:translate-y-[3px] active:shadow-none"
-                >
+              <li key={c.id} className="toy-shadow flex flex-col gap-4 rounded-2xl bg-nuage p-4">
+                <div className="flex items-center gap-4">
                   <span
                     className={`grid size-14 shrink-0 place-items-center rounded-full text-3xl ${childTint(i)}`}
                     aria-hidden="true"
@@ -56,8 +52,29 @@ function Dashboard() {
                     {c.avatar}
                   </span>
                   <span className="flex-1 font-display text-xl font-bold">{c.name}</span>
-                  <span className="text-sm font-semibold text-lagon-deep">{m.parent_child_edit()}</span>
-                </Link>
+                  <Link
+                    to="/parent/enfants/$childId"
+                    params={{ childId: c.id }}
+                    className="rounded-lg px-2 py-3 text-sm font-semibold text-lagon-deep hover:underline"
+                    aria-label={`${m.parent_child_profile()} ${c.name}`}
+                  >
+                    {m.parent_child_profile()}
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button asChild size="lg" variant="secondary">
+                    <Link to="/parent/enfants/$childId/defis" params={{ childId: c.id }}>
+                      <span aria-hidden="true">🎯</span>
+                      {m.parent_child_challenges()}
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/parent/enfants/$childId/progression" params={{ childId: c.id }}>
+                      <span aria-hidden="true">📈</span>
+                      {m.parent_child_progress()}
+                    </Link>
+                  </Button>
+                </div>
               </li>
             ))}
           </ul>
