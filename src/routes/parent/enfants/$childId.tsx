@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, useRouter } from '@tanstack/react-rout
 import { useState } from 'react'
 import { ChildForm } from '#/components/child-form'
 import { FormError } from '#/components/form-field'
+import { ChildDevices } from '#/components/parent/child-devices'
 import { Button } from '#/components/ui/button'
 import { AppError, errorMessage } from '#/lib/app-errors'
 import type { ChildAvatar } from '#/lib/avatars'
@@ -69,6 +70,8 @@ function EditChildPage() {
           await router.navigate({ to: '/parent' })
         }}
       />
+
+      <ChildDevices childId={childId} childName={child.name} />
 
       <section aria-labelledby="archive-title" className="mt-4 flex flex-col gap-3 border-t pt-6">
         <h2 id="archive-title" className="text-lg font-semibold">

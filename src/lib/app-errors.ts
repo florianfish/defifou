@@ -11,6 +11,10 @@ export const AppError = {
   inviteExpired: 'INVITE_EXPIRED',
   inviteAccepted: 'INVITE_ACCEPTED',
   inviteEmailMismatch: 'INVITE_EMAIL_MISMATCH',
+  pairCodeInvalid: 'PAIR_CODE_INVALID',
+  pairCodeExpired: 'PAIR_CODE_EXPIRED',
+  pairCodeUsed: 'PAIR_CODE_USED',
+  deviceRequired: 'DEVICE_REQUIRED',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -37,6 +41,14 @@ export function errorMessage(error: unknown): string {
       return m.invite_error_accepted()
     case AppError.inviteEmailMismatch:
       return m.invite_error_email_mismatch()
+    case AppError.pairCodeInvalid:
+      return m.pair_error_code_invalid()
+    case AppError.pairCodeExpired:
+      return m.pair_error_code_expired()
+    case AppError.pairCodeUsed:
+      return m.pair_error_code_used()
+    case AppError.deviceRequired:
+      return m.device_error_required()
     default:
       return m.parent_error_generic()
   }

@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppairerRouteImport } from './routes/appairer'
 import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as EnfantRouteRouteImport } from './routes/enfant/route'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as ParentRouteRouteImport } from './routes/parent/route'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -28,9 +30,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppairerRoute = AppairerRouteImport.update({
+  id: '/appairer',
+  path: '/appairer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConnexionRoute = ConnexionRouteImport.update({
   id: '/connexion',
   path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnfantRouteRoute = EnfantRouteRouteImport.update({
+  id: '/enfant',
+  path: '/enfant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InscriptionRoute = InscriptionRouteImport.update({
@@ -49,9 +61,9 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnfantIndexRoute = EnfantIndexRouteImport.update({
-  id: '/enfant/',
-  path: '/enfant/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => EnfantRouteRoute,
 } as any)
 const InvitationTokenRoute = InvitationTokenRouteImport.update({
   id: '/invitation/$token',
@@ -91,7 +103,9 @@ const ParentEnfantsNouveauRoute = ParentEnfantsNouveauRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enfant': typeof EnfantRouteRouteWithChildren
   '/parent': typeof ParentRouteRouteWithChildren
+  '/appairer': typeof AppairerRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
@@ -106,6 +120,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/appairer': typeof AppairerRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
@@ -121,7 +136,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enfant': typeof EnfantRouteRouteWithChildren
   '/parent': typeof ParentRouteRouteWithChildren
+  '/appairer': typeof AppairerRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
   '/api/health': typeof ApiHealthRoute
@@ -138,7 +155,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/enfant'
     | '/parent'
+    | '/appairer'
     | '/connexion'
     | '/inscription'
     | '/api/health'
@@ -153,6 +172,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/appairer'
     | '/connexion'
     | '/inscription'
     | '/api/health'
@@ -167,7 +187,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/enfant'
     | '/parent'
+    | '/appairer'
     | '/connexion'
     | '/inscription'
     | '/api/health'
@@ -183,12 +205,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnfantRouteRoute: typeof EnfantRouteRouteWithChildren
   ParentRouteRoute: typeof ParentRouteRouteWithChildren
+  AppairerRoute: typeof AppairerRoute
   ConnexionRoute: typeof ConnexionRoute
   InscriptionRoute: typeof InscriptionRoute
   ApiHealthRoute: typeof ApiHealthRoute
   InvitationTokenRoute: typeof InvitationTokenRoute
-  EnfantIndexRoute: typeof EnfantIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -201,11 +224,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/appairer': {
+      id: '/appairer'
+      path: '/appairer'
+      fullPath: '/appairer'
+      preLoaderRoute: typeof AppairerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/connexion': {
       id: '/connexion'
       path: '/connexion'
       fullPath: '/connexion'
       preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enfant': {
+      id: '/enfant'
+      path: '/enfant'
+      fullPath: '/enfant'
+      preLoaderRoute: typeof EnfantRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inscription': {
@@ -231,10 +268,10 @@ declare module '@tanstack/react-router' {
     }
     '/enfant/': {
       id: '/enfant/'
-      path: '/enfant'
+      path: '/'
       fullPath: '/enfant/'
       preLoaderRoute: typeof EnfantIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EnfantRouteRoute
     }
     '/invitation/$token': {
       id: '/invitation/$token'
@@ -288,6 +325,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EnfantRouteRouteChildren {
+  EnfantIndexRoute: typeof EnfantIndexRoute
+}
+
+const EnfantRouteRouteChildren: EnfantRouteRouteChildren = {
+  EnfantIndexRoute: EnfantIndexRoute,
+}
+
+const EnfantRouteRouteWithChildren = EnfantRouteRoute._addFileChildren(
+  EnfantRouteRouteChildren,
+)
+
 interface ParentRouteRouteChildren {
   ParentBienvenueRoute: typeof ParentBienvenueRoute
   ParentReglagesRoute: typeof ParentReglagesRoute
@@ -310,12 +359,13 @@ const ParentRouteRouteWithChildren = ParentRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnfantRouteRoute: EnfantRouteRouteWithChildren,
   ParentRouteRoute: ParentRouteRouteWithChildren,
+  AppairerRoute: AppairerRoute,
   ConnexionRoute: ConnexionRoute,
   InscriptionRoute: InscriptionRoute,
   ApiHealthRoute: ApiHealthRoute,
   InvitationTokenRoute: InvitationTokenRoute,
-  EnfantIndexRoute: EnfantIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

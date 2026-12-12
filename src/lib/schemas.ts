@@ -3,6 +3,7 @@
  * Aucun import serveur ici : ce fichier part aussi dans le bundle client.
  */
 import { z } from 'zod'
+import { isPairingCode, normalizePairingCode } from '#/core/pairing'
 import { isValidTimeZone } from '#/core/timezone'
 import { CHILD_AVATARS } from '#/lib/avatars'
 import { m } from '#/paraglide/messages'
@@ -79,3 +80,19 @@ export const inviteSchema = z.object({ email: emailSchema })
 export const tokenSchema = z.object({ token: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
 
 export const invitationIdSchema = z.object({ invitationId: z.uuid() })
+
+/** Code d'appairage saisi par l'enfant : normalisé (majuscules, sans espaces) puis vérifié. */
+export const pairingCodeSchema = z
+  .string()
+  .transform(normalizePairingCode)
+  .refine(isPairingCode, { error: () => m.pair_error_code_format() })
+
+export const pairDeviceSchema = z.object({
+  code: pairingCodeSchema,
+  label: z
+    .string()
+    .trim()
+    .max(40, { error: () => m.pair_error_label_long() }),
+})
+
+export const deviceIdSchema = childIdSchema.extend({ deviceId: z.uuid() })
