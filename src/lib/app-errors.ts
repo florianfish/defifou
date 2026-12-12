@@ -15,6 +15,8 @@ export const AppError = {
   pairCodeExpired: 'PAIR_CODE_EXPIRED',
   pairCodeUsed: 'PAIR_CODE_USED',
   deviceRequired: 'DEVICE_REQUIRED',
+  challengeHasHistory: 'CHALLENGE_HAS_HISTORY',
+  challengeDatePast: 'CHALLENGE_DATE_PAST',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -49,6 +51,11 @@ export function errorMessage(error: unknown): string {
       return m.pair_error_code_used()
     case AppError.deviceRequired:
       return m.device_error_required()
+
+    case AppError.challengeHasHistory:
+      return m.challenge_error_has_history()
+    case AppError.challengeDatePast:
+      return m.challenge_error_date_past()
     default:
       return m.parent_error_generic()
   }

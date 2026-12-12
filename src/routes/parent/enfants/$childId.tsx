@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, useRouter } from '@tanstack/react-rout
 import { useState } from 'react'
 import { ChildForm } from '#/components/child-form'
 import { FormError } from '#/components/form-field'
+import { ChildChallengesLink } from '#/components/parent/child-challenges-link'
 import { ChildDevices } from '#/components/parent/child-devices'
 import { ChildProgressSummary } from '#/components/parent/child-progress-summary'
 import { Button } from '#/components/ui/button'
@@ -63,6 +64,7 @@ function EditChildPage() {
         {child.name}
       </h1>
       <ChildProgressSummary childId={childId} />
+      <ChildChallengesLink childId={childId} />
       <ChildForm
         initial={{ name: child.name, avatar: child.avatar as ChildAvatar }}
         submitLabel={m.child_save_submit()}

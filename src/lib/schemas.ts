@@ -4,6 +4,13 @@
  */
 import { z } from 'zod'
 import { isPairingCode, normalizePairingCode } from '#/core/pairing'
+import {
+  RECURRENCES,
+  type RecurrenceFields,
+  type RecurrenceIssue,
+  recurrenceIssues,
+  TIMER_MINUTES_MAX,
+} from '#/core/recurrence'
 import { isValidTimeZone } from '#/core/timezone'
 import { CHILD_AVATARS } from '#/lib/avatars'
 import { m } from '#/paraglide/messages'
@@ -96,3 +103,78 @@ export const pairDeviceSchema = z.object({
 })
 
 export const deviceIdSchema = childIdSchema.extend({ deviceId: z.uuid() })
+
+// ───────────────────────── Défis ─────────────────────────
+
+const challengeIssueMessage: Record<RecurrenceIssue, () => string> = {
+  days: () => m.challenge_error_days(),
+  times: () => m.challenge_error_times(),
+  date: () => m.challenge_error_date(),
+  date_past: () => m.challenge_error_date_past(),
+  extra: () => m.challenge_error_incoherent(),
+}
+
+/** Champs d'un défi (formulaire parent). La cohérence de la récurrence est vérifiée à part. */
+export const challengeFields = {
+  title: z
+    .string()
+    .trim()
+    .min(1, { error: () => m.challenge_error_title_required() })
+    .max(60, { error: () => m.challenge_error_title_long() }),
+  emoji: z
+    .string()
+    .trim()
+    .min(1, { error: () => m.challenge_error_emoji() })
+    .max(16, { error: () => m.challenge_error_emoji() })
+    .refine((s) => /\p{Extended_Pictographic}/u.test(s), { error: () => m.challenge_error_emoji() }),
+  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)], {
+    error: () => m.challenge_error_difficulty(),
+  }),
+  recurrence: z.enum(RECURRENCES),
+  daysMask: z.number().int().nullable(),
+  timesPerWeek: z
+    .number()
+    .int({ error: () => m.challenge_error_times() })
+    .nullable(),
+  date: z.string().max(10).nullable(),
+  timerMinutes: z
+    .number({ error: () => m.challenge_error_timer() })
+    .int({ error: () => m.challenge_error_timer() })
+    .min(1, { error: () => m.challenge_error_timer() })
+    .max(TIMER_MINUTES_MAX, { error: () => m.challenge_error_timer() })
+    .nullable(),
+  /**
+   * Défi type d'origine (bibliothèque), conservé pour marquer les défis déjà ajoutés.
+   * Son existence est vérifiée par le serveur (la bibliothèque n'est pas importée ici).
+   */
+  libraryKey: z
+    .string()
+    .regex(/^[a-z0-9_]{1,64}$/)
+    .nullable(),
+}
+
+/**
+ * Schéma d'un défi avec contrôle de cohérence de la récurrence (champs inutiles au type refusés).
+ * `minDate` : date minimale d'un défi ponctuel (aujourd'hui dans le fuseau du foyer). Côté serveur,
+ * ce contrôle est refait dans la server function, qui seule connaît le fuseau.
+ */
+export function challengeSchema<S extends z.ZodRawShape>(extra: S, minDate?: string) {
+  return z.object({ ...challengeFields, ...extra }).superRefine((value, ctx) => {
+    // `value` contient toujours les champs de récurrence (le générique empêche TS de le déduire).
+    for (const { field, issue } of recurrenceIssues(value as unknown as RecurrenceFields, minDate)) {
+      ctx.addIssue({ code: 'custom', path: [field], message: challengeIssueMessage[issue]() })
+    }
+  })
+}
+
+export const challengeFormSchema = (minDate?: string) => challengeSchema({}, minDate)
+
+export const createChallengeSchema = challengeSchema(childIdSchema.shape)
+
+export const challengeIdSchema = z.object({ childId: z.uuid(), challengeId: z.uuid() })
+
+export const updateChallengeSchema = challengeSchema(challengeIdSchema.shape)
+
+export const setChallengeActiveSchema = challengeIdSchema.extend({ active: z.boolean() })
+
+export type ChallengeInput = z.output<ReturnType<typeof challengeFormSchema>>

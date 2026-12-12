@@ -25,6 +25,10 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ParentEnfantsChildIdRouteImport } from './routes/parent/enfants/$childId'
 import { Route as ParentEnfantsNouveauRouteImport } from './routes/parent/enfants/nouveau'
 import { Route as ParentEnfantsChildIdProgressionRouteImport } from './routes/parent/enfants/$childId_.progression'
+import { Route as ParentEnfantsChildIdDefisIndexRouteImport } from './routes/parent/enfants/$childId_/defis/index'
+import { Route as ParentEnfantsChildIdDefisChallengeIdRouteImport } from './routes/parent/enfants/$childId_/defis/$challengeId'
+import { Route as ParentEnfantsChildIdDefisBibliothequeRouteImport } from './routes/parent/enfants/$childId_/defis/bibliotheque'
+import { Route as ParentEnfantsChildIdDefisNouveauRouteImport } from './routes/parent/enfants/$childId_/defis/nouveau'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -107,6 +111,30 @@ const ParentEnfantsChildIdProgressionRoute =
     path: '/enfants/$childId/progression',
     getParentRoute: () => ParentRouteRoute,
   } as any)
+const ParentEnfantsChildIdDefisIndexRoute =
+  ParentEnfantsChildIdDefisIndexRouteImport.update({
+    id: '/enfants/$childId_/defis/',
+    path: '/enfants/$childId/defis/',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
+const ParentEnfantsChildIdDefisChallengeIdRoute =
+  ParentEnfantsChildIdDefisChallengeIdRouteImport.update({
+    id: '/enfants/$childId_/defis/$challengeId',
+    path: '/enfants/$childId/defis/$challengeId',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
+const ParentEnfantsChildIdDefisBibliothequeRoute =
+  ParentEnfantsChildIdDefisBibliothequeRouteImport.update({
+    id: '/enfants/$childId_/defis/bibliotheque',
+    path: '/enfants/$childId/defis/bibliotheque',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
+const ParentEnfantsChildIdDefisNouveauRoute =
+  ParentEnfantsChildIdDefisNouveauRouteImport.update({
+    id: '/enfants/$childId_/defis/nouveau',
+    path: '/enfants/$childId/defis/nouveau',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -125,6 +153,10 @@ export interface FileRoutesByFullPath {
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
+  '/parent/enfants/$childId/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
+  '/parent/enfants/$childId/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
+  '/parent/enfants/$childId/defis/': typeof ParentEnfantsChildIdDefisIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,6 +173,10 @@ export interface FileRoutesByTo {
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
+  '/parent/enfants/$childId/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
+  '/parent/enfants/$childId/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
+  '/parent/enfants/$childId/defis': typeof ParentEnfantsChildIdDefisIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,6 +196,10 @@ export interface FileRoutesById {
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
   '/parent/enfants/$childId_/progression': typeof ParentEnfantsChildIdProgressionRoute
+  '/parent/enfants/$childId_/defis/$challengeId': typeof ParentEnfantsChildIdDefisChallengeIdRoute
+  '/parent/enfants/$childId_/defis/bibliotheque': typeof ParentEnfantsChildIdDefisBibliothequeRoute
+  '/parent/enfants/$childId_/defis/nouveau': typeof ParentEnfantsChildIdDefisNouveauRoute
+  '/parent/enfants/$childId_/defis/': typeof ParentEnfantsChildIdDefisIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,6 +220,10 @@ export interface FileRouteTypes {
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
     | '/parent/enfants/$childId/progression'
+    | '/parent/enfants/$childId/defis/$challengeId'
+    | '/parent/enfants/$childId/defis/bibliotheque'
+    | '/parent/enfants/$childId/defis/nouveau'
+    | '/parent/enfants/$childId/defis/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -196,6 +240,10 @@ export interface FileRouteTypes {
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
     | '/parent/enfants/$childId/progression'
+    | '/parent/enfants/$childId/defis/$challengeId'
+    | '/parent/enfants/$childId/defis/bibliotheque'
+    | '/parent/enfants/$childId/defis/nouveau'
+    | '/parent/enfants/$childId/defis'
   id:
     | '__root__'
     | '/'
@@ -214,6 +262,10 @@ export interface FileRouteTypes {
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
     | '/parent/enfants/$childId_/progression'
+    | '/parent/enfants/$childId_/defis/$challengeId'
+    | '/parent/enfants/$childId_/defis/bibliotheque'
+    | '/parent/enfants/$childId_/defis/nouveau'
+    | '/parent/enfants/$childId_/defis/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,6 +394,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentEnfantsChildIdProgressionRouteImport
       parentRoute: typeof ParentRouteRoute
     }
+    '/parent/enfants/$childId_/defis/': {
+      id: '/parent/enfants/$childId_/defis/'
+      path: '/enfants/$childId/defis'
+      fullPath: '/parent/enfants/$childId/defis/'
+      preLoaderRoute: typeof ParentEnfantsChildIdDefisIndexRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/enfants/$childId_/defis/$challengeId': {
+      id: '/parent/enfants/$childId_/defis/$challengeId'
+      path: '/enfants/$childId/defis/$challengeId'
+      fullPath: '/parent/enfants/$childId/defis/$challengeId'
+      preLoaderRoute: typeof ParentEnfantsChildIdDefisChallengeIdRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/enfants/$childId_/defis/bibliotheque': {
+      id: '/parent/enfants/$childId_/defis/bibliotheque'
+      path: '/enfants/$childId/defis/bibliotheque'
+      fullPath: '/parent/enfants/$childId/defis/bibliotheque'
+      preLoaderRoute: typeof ParentEnfantsChildIdDefisBibliothequeRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
+    '/parent/enfants/$childId_/defis/nouveau': {
+      id: '/parent/enfants/$childId_/defis/nouveau'
+      path: '/enfants/$childId/defis/nouveau'
+      fullPath: '/parent/enfants/$childId/defis/nouveau'
+      preLoaderRoute: typeof ParentEnfantsChildIdDefisNouveauRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
   }
 }
 
@@ -364,6 +444,10 @@ interface ParentRouteRouteChildren {
   ParentEnfantsChildIdRoute: typeof ParentEnfantsChildIdRoute
   ParentEnfantsNouveauRoute: typeof ParentEnfantsNouveauRoute
   ParentEnfantsChildIdProgressionRoute: typeof ParentEnfantsChildIdProgressionRoute
+  ParentEnfantsChildIdDefisChallengeIdRoute: typeof ParentEnfantsChildIdDefisChallengeIdRoute
+  ParentEnfantsChildIdDefisBibliothequeRoute: typeof ParentEnfantsChildIdDefisBibliothequeRoute
+  ParentEnfantsChildIdDefisNouveauRoute: typeof ParentEnfantsChildIdDefisNouveauRoute
+  ParentEnfantsChildIdDefisIndexRoute: typeof ParentEnfantsChildIdDefisIndexRoute
 }
 
 const ParentRouteRouteChildren: ParentRouteRouteChildren = {
@@ -373,6 +457,12 @@ const ParentRouteRouteChildren: ParentRouteRouteChildren = {
   ParentEnfantsChildIdRoute: ParentEnfantsChildIdRoute,
   ParentEnfantsNouveauRoute: ParentEnfantsNouveauRoute,
   ParentEnfantsChildIdProgressionRoute: ParentEnfantsChildIdProgressionRoute,
+  ParentEnfantsChildIdDefisChallengeIdRoute:
+    ParentEnfantsChildIdDefisChallengeIdRoute,
+  ParentEnfantsChildIdDefisBibliothequeRoute:
+    ParentEnfantsChildIdDefisBibliothequeRoute,
+  ParentEnfantsChildIdDefisNouveauRoute: ParentEnfantsChildIdDefisNouveauRoute,
+  ParentEnfantsChildIdDefisIndexRoute: ParentEnfantsChildIdDefisIndexRoute,
 }
 
 const ParentRouteRouteWithChildren = ParentRouteRoute._addFileChildren(
