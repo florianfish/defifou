@@ -1,0 +1,43 @@
+import { m } from '#/paraglide/messages'
+
+/** Codes d'erreur levés par les server functions (le message de l'`Error` est le code). */
+export const AppError = {
+  unauthenticated: 'UNAUTHENTICATED',
+  noHousehold: 'NO_HOUSEHOLD',
+  alreadyInHousehold: 'ALREADY_IN_HOUSEHOLD',
+  notFound: 'NOT_FOUND',
+  inviteSelf: 'INVITE_SELF',
+  inviteAlreadyMember: 'INVITE_ALREADY_MEMBER',
+  inviteExpired: 'INVITE_EXPIRED',
+  inviteAccepted: 'INVITE_ACCEPTED',
+  inviteEmailMismatch: 'INVITE_EMAIL_MISMATCH',
+} as const
+
+export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
+
+/** Message lisible pour une erreur renvoyée par une server function. */
+export function errorMessage(error: unknown): string {
+  const code = error instanceof Error ? error.message : ''
+  switch (code) {
+    case AppError.unauthenticated:
+      return m.auth_error_session()
+    case AppError.noHousehold:
+      return m.household_error_missing()
+    case AppError.alreadyInHousehold:
+      return m.household_error_already()
+    case AppError.notFound:
+      return m.parent_error_not_found()
+    case AppError.inviteSelf:
+      return m.invite_error_self()
+    case AppError.inviteAlreadyMember:
+      return m.invite_error_already_member()
+    case AppError.inviteExpired:
+      return m.invite_error_expired()
+    case AppError.inviteAccepted:
+      return m.invite_error_accepted()
+    case AppError.inviteEmailMismatch:
+      return m.invite_error_email_mismatch()
+    default:
+      return m.parent_error_generic()
+  }
+}
