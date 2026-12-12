@@ -50,11 +50,13 @@ L'app est **open source** et auto-hébergeable.
 ### 4.3 Cercles (niveaux)
 
 - Le niveau de l'enfant est un nombre de **cercles de 0 à 1000** (plafond).
+- **Points internes** : **1 cercle = 10 points**. L'enfant voit son cercle et une jauge qui se remplit vers le suivant.
 - Gains par défi validé (valeurs par défaut, **réglables par foyer**) :
-  - facile : **+1 cercle**
-  - moyen : **+2 cercles**
-  - difficile : **+3 cercles**
-- Calibrage : en moyenne 2,7 cercles par jour, soit environ 1000 en un an avec 3 à 5 défis par jour.
+  - facile : **+5 points** (½ cercle)
+  - moyen : **+8 points**
+  - difficile : **+12 points**
+- Calibrage : un enfant assidu (4 défis moyens par jour, 6 jours sur 7) atteint le cercle 1000 en **environ un an**. Un rythme plus modeste progresse nettement, sans atteindre 1000.
+  - _Décision du 12/12/2026 :_ les gains initiaux de 1, 2 ou 3 cercles menaient au cercle 1000 en 4,5 mois.
 - **Rangs nommés** tous les 100 cercles, pour donner des objectifs intermédiaires. Les noms sont provisoires :
 
 | Cercles | Rang            |
@@ -74,13 +76,13 @@ L'app est **open source** et auto-hébergeable.
 ### 4.4 Bonus de régularité (séries)
 
 - Une **série** compte les jours consécutifs avec au moins un défi validé.
-- Bonus par défaut (réglables) : **+2 à 3 jours**, **+5 à 7 jours**, **+15 à 30 jours**, puis +15 tous les 30 jours.
+- Bonus par défaut (réglables) : **+10 points (1 cercle) à 3 jours**, **+30 points à 7 jours**, **+100 points à 30 jours**, puis +100 tous les 30 jours.
 - Une série cassée retombe à 0 **sans aucune pénalité** sur les cercles.
 
 ### 4.5 Décroissance douce
 
 - **Période de grâce** : 2 jours consécutifs sans défi validé n'entraînent aucune perte.
-- À partir du 3e jour sans défi validé : **−1 cercle par jour** (réglable).
+- À partir du 3e jour sans défi validé : **−10 points (1 cercle) par jour** (réglable).
 - **Plancher de palier** : une fois atteint, un cercle auquel le parent a associé une récompense devient un plancher. L'enfant ne redescend jamais en dessous (ex. après avoir atteint 50, il reste à 50 ou plus). Sans palier atteint, le plancher est 0.
 - La décroissance s'arrête dès qu'un défi est validé.
 - Calcul à la volée à partir de l'historique (pas de tâche planifiée), sur le fuseau du foyer.

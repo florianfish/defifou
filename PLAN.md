@@ -92,7 +92,9 @@ Le **niveau n'est pas stocké** : il est dérivé des `completion` validées (cf
 
 ---
 
-## Phase 2 — Moteur de cercles (TDD, `src/core/`)
+## Phase 2 — Moteur de cercles (TDD, `src/core/`) ✅
+
+> Fait : `days.ts`, `ranks.ts`, `circles.ts` (points internes, 1 cercle = 10 points), `screen-time.ts`, `schedule.ts`. Simulation sur un an : un enfant assidu (4 défis moyens par jour, 6 jours sur 7) atteint le cercle 1000 au jour 346 ; un rythme modeste (2 défis faciles par jour, 5 jours sur 7) termine l'année au cercle 313.
 
 Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) vivent ici.
 
@@ -145,7 +147,7 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ---
 
-## Phase 3 — Comptes et foyer
+## Phase 3 — Comptes et foyer ✅ (sauf tests automatisés d'isolation)
 
 - [x] Inscription et connexion parent (Better Auth, email et mot de passe ; lien magique en option, non fait).
 - [x] Onboarding : création du foyer (nom, fuseau détecté automatiquement).
@@ -169,7 +171,7 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ## Phase 5 — Défis
 
-- [ ] Bibliothèque `library/challenges.fr.json` d'environ 40 défis : thème, emoji, difficulté et minuteur suggérés.
+- [x] Bibliothèque `library/challenges.fr.json` (43 défis, 8 thèmes) : thème, emoji, difficulté et minuteur suggérés.
 - [ ] Ajout en un tap depuis la bibliothèque, avec personnalisation (titre, difficulté, récurrence, minuteur).
 - [ ] Création libre par le parent.
 - [ ] Formulaire de récurrence (TanStack Form et Zod) avec ses quatre types.
