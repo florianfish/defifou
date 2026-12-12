@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { CircleGauge, RankBadge, RankProgress, rankName } from '#/components/progress'
 import type { ChildToday } from '#/lib/today-queries'
 import { cn } from '#/lib/utils'
@@ -5,15 +6,22 @@ import { m } from '#/paraglide/messages'
 
 /**
  * Carte « Ma progression » posée sur le bandeau : cercle actuel, rang, progression vers
- * le rang suivant, série et temps d'écran gagné aujourd'hui.
+ * le rang suivant, série et temps d'écran du jour.
  * Horizontale sur téléphone et tablette portrait, verticale dans la colonne latérale (lg).
+ *
+ * `screenBalance` : minutes d'écran encore à utiliser (sinon, minutes gagnées aujourd'hui) ;
+ * `children` : actions sous les chiffres (temps d'écran).
  */
 export function ProgressPanel({
   progress,
+  screenBalance,
   className,
+  children,
 }: {
   progress: ChildToday['progress']
+  screenBalance?: number
   className?: string
+  children?: ReactNode
 }) {
   return (
     <section
@@ -64,12 +72,13 @@ export function ProgressPanel({
         />
         <Stat
           icon="📺"
-          value={progress.screenMinutesToday}
-          label={m.today_stat_screen()}
+          value={screenBalance ?? progress.screenMinutesToday}
+          label={screenBalance === undefined ? m.today_stat_screen() : m.screen_stat_balance()}
           tone="text-lagon-deep"
           className="border-l-2 border-encre/8"
         />
       </dl>
+      {children}
     </section>
   )
 }

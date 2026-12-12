@@ -64,7 +64,9 @@ describe('computeProgress — base', () => {
     expect(p.points).toBe(25)
     expect(p.level).toBe(2)
     expect(p.circleProgress).toBe(0.5)
-    expect(p.timeline).toEqual([{ day: D0, level: 2, points: 25, gained: 25, bonus: 0, decay: 0, streak: 1 }])
+    expect(p.timeline).toEqual([
+      { day: D0, level: 2, points: 25, gained: 25, bonus: 0, gifted: 0, decay: 0, streak: 1 },
+    ])
   })
 
   it('ignore les completions postérieures à aujourd’hui', () => {
@@ -253,5 +255,108 @@ describe('simulation sur un an', () => {
     expect(p.timeline.every((t) => t.decay === 0)).toBe(true) // le week-end reste dans la grâce
     expect(p.level).toBeGreaterThan(250)
     expect(p.level).toBeLessThan(400)
+  })
+})
+
+describe('computeProgress — coups de pouce des parents', () => {
+  const withBonuses = (
+    completions: ValidatedCompletion[],
+    todayIndex: number,
+    bonuses: { day: number; points: number }[],
+    milestoneCircles: number[] = [],
+  ) =>
+    computeProgress({
+      settings: DEFAULT_SETTINGS,
+      completions,
+      milestoneCircles,
+      today: day(todayIndex),
+      bonuses: bonuses.map((b) => ({ day: day(b.day), points: b.points })),
+    })
+
+  it('sans bonus (liste vide ou absente) : résultat identique', () => {
+    const completions = [...on(0, 10, 3), ...on(5)]
+    expect(withBonuses(completions, 9, [])).toEqual(progress(completions, 9))
+  })
+
+  it('un bonus seul suffit à monter de niveau, sans démarrer de série', () => {
+    const p = withBonuses([], 0, [{ day: 0, points: 50 }])
+    expect(p).toMatchObject({ level: 5, points: 50, streak: 0, maxReached: 5 })
+    expect(p.timeline).toEqual([
+      { day: D0, level: 5, points: 50, gained: 0, bonus: 0, gifted: 50, decay: 0, streak: 0 },
+    ])
+  })
+
+  it('les points s’ajoutent le jour indiqué, sans toucher à la série ni à ses bonus', () => {
+    const p = withBonuses(onDays([0, 1]), 1, [{ day: 1, points: 50 }])
+    expect(p.timeline.map((t) => t.points)).toEqual([5, 60])
+    expect(p.streak).toBe(2)
+    expect(p.timeline.every((t) => t.bonus === 0)).toBe(true)
+  })
+
+  it('plusieurs bonus le même jour se cumulent ; bonus futurs et non positifs ignorés', () => {
+    const p = withBonuses([], 1, [
+      { day: 0, points: 10 },
+      { day: 0, points: 20 },
+      { day: 1, points: 0 },
+      { day: 1, points: -30 },
+      { day: 2, points: 100 },
+    ])
+    expect(p.timeline.map((t) => t.gifted)).toEqual([30, 0])
+    expect(p.points).toBe(30)
+  })
+
+  it('pendant une décroissance : le bonus s’ajoute mais l’inactivité continue', () => {
+    const p = withBonuses(on(0, 10, 3), 6, [{ day: 4, points: 50 }]) // 120 points le jour 0
+    expect(p.timeline.map((t) => t.points)).toEqual([120, 120, 120, 110, 150, 140, 140])
+    expect(p.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 10, 10, 10, 0])
+    expect(p.daysIdle).toBe(5)
+    expect(p.streak).toBe(0)
+    expect(p.maxReached).toBe(15)
+  })
+
+  it('un jour avec seulement un bonus compte comme un jour inactif', () => {
+    const p = withBonuses(on(0, 10, 3), 4, [
+      { day: 1, points: 10 },
+      { day: 2, points: 10 },
+      { day: 3, points: 10 },
+    ])
+    // Jours 1 et 2 dans la grâce, décroissance dès le jour 3 malgré les bonus.
+    expect(p.timeline.map((t) => t.points)).toEqual([120, 130, 140, 140, 140])
+    expect(p.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 10, 0])
+    expect(p.daysIdle).toBe(3)
+  })
+
+  it('un bonus qui franchit un palier relève le plancher et le record', () => {
+    // 45 points de défis + 460 points offerts = 505 points = 50 cercles, palier à 50.
+    const p = withBonuses(on(0, 9, 1), 31, [{ day: 0, points: 460 }], [50, 100])
+    expect(p.maxReached).toBe(50)
+    expect(p.floor).toBe(50)
+    expect(p.unlockedMilestones).toEqual([50])
+    expect(p.points).toBe(500) // la décroissance s'arrête au plancher
+  })
+
+  it('plafonne à 1000 cercles', () => {
+    const p = withBonuses(on(0, 1, 1), 0, [{ day: 0, points: 20_000 }])
+    expect(p.points).toBe(10_000)
+    expect(p.level).toBe(MAX_CIRCLE)
+  })
+
+  it('diffProgress : un bonus qui franchit un rang et un palier', () => {
+    const completions = on(0, 196, 1) // 980 points = 98 cercles
+    const before = withBonuses(completions, 1, [], [100])
+    const after = withBonuses(completions, 1, [{ day: 1, points: 50 }], [100])
+    expect(after.level).toBe(103)
+    expect(diffProgress(before, after)).toEqual([
+      { type: 'gain', delta: 5, pointsDelta: 50 },
+      { type: 'bonus', points: 50 },
+      { type: 'rank_up', rank: expect.objectContaining({ index: 1, name: 'Explorateur' }) },
+      { type: 'milestone', circle: 100 },
+    ])
+  })
+
+  it('diffProgress : pas d’événement bonus quand un bonus est annulé', () => {
+    const before = withBonuses(onDays([0]), 0, [{ day: 0, points: 50 }])
+    const after = withBonuses(onDays([0]), 0, [])
+    expect(diffProgress(before, after)).toEqual([])
   })
 })

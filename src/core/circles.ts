@@ -6,6 +6,9 @@ import { type Difficulty, type HouseholdSettings, MAX_CIRCLE } from './settings'
  * Moteur de cercles (PRD §4.3 à §4.6). Le niveau n'est jamais stocké : il est recalculé
  * à partir de l'historique des défis validés, jour par jour, dans le fuseau du foyer.
  *
+ * Les coups de pouce des parents (`circle_bonus`) s'ajoutent le jour indiqué : ils comptent
+ * pour le niveau, le rang, les paliers et le record, mais ni pour la série ni pour l'inactivité.
+ *
  * Tout le calcul se fait en **points** internes (`settings.pointsPerCircle` points par cercle) ;
  * le niveau affiché est `floor(points / pointsPerCircle)` cercles.
  */
@@ -16,6 +19,14 @@ export interface ValidatedCompletion {
   difficulty: Difficulty
 }
 
+/** Coup de pouce d'un parent : des points offerts un jour donné. */
+export interface CircleBonus {
+  /** Jour local du foyer, `YYYY-MM-DD`. */
+  day: string
+  /** Points offerts (> 0). */
+  points: number
+}
+
 export interface ProgressInput {
   settings: HouseholdSettings
   /** Uniquement les completions validées. */
@@ -24,6 +35,8 @@ export interface ProgressInput {
   milestoneCircles: number[]
   /** Jour local du foyer, `YYYY-MM-DD`. */
   today: string
+  /** Coups de pouce des parents (facultatif). */
+  bonuses?: CircleBonus[]
 }
 
 export interface TimelineEntry {
@@ -36,6 +49,8 @@ export interface TimelineEntry {
   gained: number
   /** Bonus de série gagné ce jour-là, en points. */
   bonus: number
+  /** Points offerts par un parent ce jour-là (coups de pouce). */
+  gifted: number
   /** Points réellement perdus ce jour-là (après plancher). */
   decay: number
   /** Série en fin de journée. */
@@ -108,6 +123,13 @@ export function computeProgress(input: ProgressInput): Progress {
     gainsByDay.set(c.day, (gainsByDay.get(c.day) ?? 0) + settings.gains[c.difficulty])
   }
 
+  // Coups de pouce (en points) par jour ; ceux postérieurs à aujourd'hui sont ignorés.
+  const giftsByDay = new Map<string, number>()
+  for (const b of input.bonuses ?? []) {
+    if (b.day > today || !(b.points > 0)) continue
+    giftsByDay.set(b.day, (giftsByDay.get(b.day) ?? 0) + Math.floor(b.points))
+  }
+
   let points = 0
   let streak = 0
   let idle = 0
@@ -115,13 +137,13 @@ export function computeProgress(input: ProgressInput): Progress {
   let floor = 0
   const timeline: TimelineEntry[] = []
 
-  const firstDay = [...gainsByDay.keys()].sort()[0]
+  const firstDay = [...gainsByDay.keys(), ...giftsByDay.keys()].sort()[0]
   if (firstDay !== undefined) {
     for (const day of eachDay(firstDay, today)) {
-      const before = points
       const gained = gainsByDay.get(day) ?? 0
+      const gifted = giftsByDay.get(day) ?? 0
       let bonus = 0
-      let decaying = false
+      let lost = 0
 
       if (gainsByDay.has(day)) {
         streak++
@@ -133,10 +155,13 @@ export function computeProgress(input: ProgressInput): Progress {
         streak = 0
         idle++
         if (idle > settings.graceDays) {
-          points -= settings.decayPerDay
-          decaying = true
+          // Jamais sous le plancher du palier atteint.
+          lost = Math.min(settings.decayPerDay, Math.max(0, points - floor * ppc))
+          points -= lost
         }
       }
+      // Le coup de pouce s'ajoute après la décroissance : il ne touche ni la série ni l'inactivité.
+      points += gifted
 
       maxReached = Math.max(maxReached, toCircles(Math.min(points, maxPoints)))
       floor = floorFor(maxReached, milestoneCircles)
@@ -148,7 +173,8 @@ export function computeProgress(input: ProgressInput): Progress {
         points,
         gained,
         bonus,
-        decay: decaying ? before - points : 0,
+        gifted,
+        decay: lost,
         streak,
       })
     }
@@ -173,6 +199,7 @@ export function computeProgress(input: ProgressInput): Progress {
 export type ProgressEvent =
   | { type: 'gain'; delta: number; pointsDelta: number }
   | { type: 'streak_bonus'; day: string; streak: number; bonus: number }
+  | { type: 'bonus'; points: number }
   | { type: 'rank_up'; rank: Rank }
   | { type: 'milestone'; circle: number }
 
@@ -186,6 +213,8 @@ export type ProgressEvent =
  * - `gain` : hausse nette des points (`pointsDelta`) et des cercles (`delta`, peut valoir 0
  *   si la hausse ne complète pas de cercle) ; absent si les points n'ont pas monté ;
  * - `streak_bonus` : bonus de série présents dans `after` mais pas dans `before`, jour par jour ;
+ * - `bonus` : points offerts par un parent (coups de pouce) en plus depuis `before`, au total.
+ *   Ils sont aussi inclus dans `gain`, qui reste la hausse nette ;
  * - `rank_up` : un événement par rang franchi vers le haut, dans l'ordre ;
  * - `milestone` : paliers nouvellement débloqués, dans l'ordre croissant.
  */
@@ -201,6 +230,10 @@ export function diffProgress(before: Progress, after: Progress): ProgressEvent[]
       events.push({ type: 'streak_bonus', day: t.day, streak: t.streak, bonus: t.bonus })
     }
   }
+
+  const giftedTotal = (p: Progress) => p.timeline.reduce((sum, t) => sum + t.gifted, 0)
+  const giftedDelta = giftedTotal(after) - giftedTotal(before)
+  if (giftedDelta > 0) events.push({ type: 'bonus', points: giftedDelta })
 
   for (let i = before.rank.index + 1; i <= after.rank.index; i++) {
     events.push({ type: 'rank_up', rank: rankFor(i * 100) })

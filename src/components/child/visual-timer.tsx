@@ -22,7 +22,7 @@ const PIE_CIRCUMFERENCE = 2 * Math.PI * PIE_RADIUS
 type AudioContextCtor = typeof AudioContext
 
 /** Contexte audio, créé au premier appui (les navigateurs l'exigent), ou `null` s'il n'existe pas. */
-function createAudioContext(): AudioContext | null {
+export function createAudioContext(): AudioContext | null {
   const Ctor: AudioContextCtor | undefined =
     window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioContextCtor }).webkitAudioContext
   if (!Ctor) return null
@@ -34,7 +34,7 @@ function createAudioContext(): AudioContext | null {
 }
 
 /** Petit carillon de fin (quatre notes douces), synthétisé en WebAudio : aucun fichier son. */
-function playChime(ctx: AudioContext) {
+export function playChime(ctx: AudioContext) {
   const notes = [523.25, 659.25, 783.99, 1046.5]
   notes.forEach((frequency, i) => {
     const oscillator = ctx.createOscillator()
@@ -55,7 +55,7 @@ function playChime(ctx: AudioContext) {
  * Maintient l'écran allumé tant que `active` est vrai (Wake Lock API). Dégradation silencieuse
  * si l'API est absente ou refusée ; le verrou est redemandé au retour au premier plan.
  */
-function useWakeLock(active: boolean) {
+export function useWakeLock(active: boolean) {
   useEffect(() => {
     if (!active || !('wakeLock' in navigator)) return
     let sentinel: WakeLockSentinel | null = null
@@ -82,8 +82,19 @@ function useWakeLock(active: boolean) {
   }, [active])
 }
 
-/** Disque qui se vide (façon « Time Timer ») : la part colorée est le temps restant. */
-function TimerDisc({ fraction, label }: { fraction: number; label: string }) {
+/**
+ * Disque qui se vide (façon « Time Timer ») : la part colorée est le temps restant.
+ * `tone` : classe de trait du secteur (corail pour les défis par défaut).
+ */
+export function TimerDisc({
+  fraction,
+  label,
+  tone = 'stroke-corail',
+}: {
+  fraction: number
+  label: string
+  tone?: string
+}) {
   return (
     <svg viewBox="0 0 200 200" role="img" aria-label={label} className="size-full">
       <circle cx="100" cy="100" r="96" className="fill-nuage stroke-lilas-soft" strokeWidth="6" />
@@ -93,7 +104,10 @@ function TimerDisc({ fraction, label }: { fraction: number; label: string }) {
         cy="100"
         r={PIE_RADIUS}
         fill="none"
-        className="stroke-corail motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:ease-linear"
+        className={cn(
+          tone,
+          'motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300 motion-safe:ease-linear',
+        )}
         strokeWidth={PIE_RADIUS * 2}
         strokeDasharray={PIE_CIRCUMFERENCE}
         strokeDashoffset={PIE_CIRCUMFERENCE * (1 - fraction)}

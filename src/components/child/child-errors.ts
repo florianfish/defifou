@@ -7,6 +7,8 @@ const CHILD_CODES = new Set<string>([
   AppError.declareNotDue,
   AppError.declareUnavailable,
   AppError.deviceRequired,
+  AppError.screenNotEnough,
+  AppError.screenAlreadyRunning,
 ])
 
 /** Message d'erreur écrit pour l'enfant (jamais un message technique ou destiné au parent). */

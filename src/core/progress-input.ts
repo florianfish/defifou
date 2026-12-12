@@ -1,4 +1,10 @@
-import { computeProgress, type Progress, type ProgressInput, type ValidatedCompletion } from './circles'
+import {
+  type CircleBonus,
+  computeProgress,
+  type Progress,
+  type ProgressInput,
+  type ValidatedCompletion,
+} from './circles'
 import { addDays, eachDay } from './days'
 import { RANKS } from './ranks'
 import { screenTimeForDay } from './screen-time'
@@ -96,12 +102,15 @@ export function buildProgressInput(params: {
   completions: readonly CompletionRow[]
   rewards: readonly Pick<RewardRow, 'circle'>[]
   today: string
+  /** Coups de pouce des parents (lignes `circle_bonus`). */
+  bonuses?: readonly CircleBonus[]
 }): ProgressInput {
   return {
     settings: params.settings,
     completions: toValidatedCompletions(params.completions),
     milestoneCircles: params.rewards.map((r) => r.circle),
     today: params.today,
+    bonuses: params.bonuses?.map((b) => ({ day: b.day, points: b.points })) ?? [],
   }
 }
 
@@ -153,6 +162,7 @@ export function summarizeProgress(params: {
   completions: readonly CompletionRow[]
   rewards: readonly RewardRow[]
   today: string
+  bonuses?: readonly CircleBonus[]
 }): ProgressSummary {
   const settings = resolveSettings(params.settingsOverrides)
   const { today } = params
@@ -161,6 +171,7 @@ export function summarizeProgress(params: {
     completions: params.completions,
     rewards: params.rewards,
     today,
+    bonuses: params.bonuses,
   })
   const progress = computeProgress(input)
 

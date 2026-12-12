@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import { check, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 import type { HouseholdSettings } from '#/core/settings'
 
 const id = () =>
@@ -230,6 +230,55 @@ export const milestoneReward = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex('milestone_child_circle_uq').on(t.childId, t.circle)],
+)
+
+// ───────────────────────── Temps d'écran et coups de pouce ─────────────────────────
+
+/**
+ * Session de temps d'écran lancée par l'enfant (PRD §4.6). Le solde du jour se déduit des
+ * défis validés et de ces sessions : rien d'autre n'est stocké.
+ */
+export const screenSession = sqliteTable(
+  'screen_session',
+  {
+    id: id(),
+    childId: text('child_id')
+      .notNull()
+      .references(() => child.id, { onDelete: 'cascade' }),
+    /** Jour local (fuseau du foyer) du début de la session. */
+    day: text('day').notNull(),
+    startedAt: integer('started_at', { mode: 'timestamp_ms' }).notNull(),
+    plannedMinutes: integer('planned_minutes').notNull(),
+    /** `null` tant que la session est ouverte. */
+    endedAt: integer('ended_at', { mode: 'timestamp_ms' }),
+    /** Minutes réellement utilisées, fixées à l'arrêt. */
+    usedMinutes: integer('used_minutes'),
+  },
+  (t) => [index('screen_session_child_day_idx').on(t.childId, t.day)],
+)
+
+/**
+ * Coup de pouce d'un parent : des points offerts un jour donné, comptés par le moteur de cercles.
+ * Le niveau reste dérivé : supprimer la ligne annule le bonus.
+ */
+export const circleBonus = sqliteTable(
+  'circle_bonus',
+  {
+    id: id(),
+    childId: text('child_id')
+      .notNull()
+      .references(() => child.id, { onDelete: 'cascade' }),
+    /** Jour local (fuseau du foyer) auquel les points s'ajoutent. */
+    day: text('day').notNull(),
+    points: integer('points').notNull(),
+    reason: text('reason'),
+    createdBy: text('created_by').references(() => user.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('circle_bonus_child_day_idx').on(t.childId, t.day),
+    check('circle_bonus_points_positive', sql`${t.points} > 0`),
+  ],
 )
 
 // ───────────────────────── Notifications ─────────────────────────

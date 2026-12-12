@@ -24,6 +24,8 @@ export const AppError = {
   declareAlready: 'DECLARE_ALREADY',
   declareNotDue: 'DECLARE_NOT_DUE',
   declareUnavailable: 'DECLARE_UNAVAILABLE',
+  screenNotEnough: 'SCREEN_NOT_ENOUGH',
+  screenAlreadyRunning: 'SCREEN_ALREADY_RUNNING',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -79,6 +81,10 @@ export function errorMessage(error: unknown): string {
       return m.declare_error_not_due()
     case AppError.declareUnavailable:
       return m.declare_error_unavailable()
+    case AppError.screenNotEnough:
+      return m.screen_error_not_enough()
+    case AppError.screenAlreadyRunning:
+      return m.screen_error_running()
     default:
       return m.parent_error_generic()
   }
