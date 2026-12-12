@@ -24,26 +24,26 @@ function ParentLayout() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="flex items-center justify-between gap-2 px-4 py-3">
+      <header className="band flex items-center justify-between gap-2 px-4 pt-3 pb-10">
         <Link to="/parent" className="flex min-h-12 items-center gap-2">
           <CircleLogo className="size-9" />
-          <span className="text-lg font-extrabold tracking-tight">{m.app_name()}</span>
+          <span className="font-display text-xl font-extrabold">{m.app_name()}</span>
         </Link>
         <nav className="flex items-center gap-1">
           {householdId && (
-            <Button asChild variant="ghost" size="lg" className="px-3">
-              <Link to="/parent/reglages" activeProps={{ className: 'bg-secondary' }}>
+            <Button asChild variant="onBand" size="lg" className="px-3">
+              <Link to="/parent/reglages" activeProps={{ className: 'bg-nuage/30' }}>
                 <span aria-hidden="true">⚙️</span>
                 <span className="sr-only sm:not-sr-only">{m.settings_nav()}</span>
               </Link>
             </Button>
           )}
-          <Button variant="ghost" size="lg" className="px-3" onClick={() => void signOut()}>
+          <Button variant="onBand" size="lg" className="px-3" onClick={() => void signOut()}>
             {m.auth_signout()}
           </Button>
         </nav>
       </header>
-      <main className="flex flex-1 flex-col gap-6 px-4 pt-2 pb-10">
+      <main className="sheet flex flex-1 flex-col gap-7 px-4 pt-7 pb-12">
         <Outlet />
       </main>
     </div>

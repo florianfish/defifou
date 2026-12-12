@@ -136,31 +136,24 @@
   }
 }
 
-@layer components {
-  /* Anneaux concentriques : le motif de la marque (cible de la mascotte). */
-  .rings {
-    background-image: repeating-radial-gradient(
-      circle at var(--rings-x, 88%) var(--rings-y, 20%),
-      transparent 0 26px,
-      rgb(255 255 255 / 0.13) 26px 44px
-    );
-  }
+/* Anneaux concentriques : le motif de la marque (la cible de la mascotte). */
+@utility rings {
+  background-image: repeating-radial-gradient(
+    circle at var(--rings-x, 88%) var(--rings-y, 20%),
+    transparent 0 26px,
+    rgb(255 255 255 / 0.13) 26px 44px
+  );
+}
 
-  /* Bandeau coloré en tête d'écran ; la « feuille » de contenu remonte dessus. */
-  .band {
-    @apply rings relative isolate overflow-hidden text-nuage;
-    background-color: var(--band, var(--lagon));
-  }
+/* Bandeau coloré en tête d'écran ; la « feuille » de contenu remonte dessus. */
+@utility band {
+  @apply rings relative isolate overflow-hidden text-nuage;
+  background-color: var(--band, var(--lagon));
+}
 
-  .sheet {
-    @apply relative rounded-t-[2rem] bg-background;
-    margin-top: -1.75rem;
-  }
-
-  /* Ombre pleine « jouet » : pas de flou, décalée vers le bas. */
-  .toy-shadow {
-    box-shadow: 0 4px 0 0 var(--toy-shadow, rgb(27 42 74 / 0.18));
-  }
+@utility sheet {
+  @apply relative rounded-t-[2rem] bg-background;
+  margin-top: -1.75rem;
 }
 
 /* biome-ignore-start lint/complexity/noImportantStyles: doit l'emporter sur toute animation (accessibilité) */
