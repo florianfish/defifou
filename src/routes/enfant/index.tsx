@@ -50,16 +50,16 @@ function ChildHome() {
   const { child } = Route.useRouteContext()
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
+    <main className="split">
       <BrandBand
         tone="lilas"
-        className="flex flex-col items-center gap-2 pb-16 text-center [--rings-x:50%] [--rings-y:62%]"
+        className="flex flex-col items-center gap-2 pb-16 text-center [--rings-x:50%] [--rings-y:62%] lg:justify-center"
       >
         <span className="grid size-16 place-items-center rounded-full bg-nuage text-4xl" aria-hidden="true">
           {child.avatar}
         </span>
         <h1 className="text-5xl font-extrabold">{m.device_greeting({ name: child.name })}</h1>
-        <Illustration name="wave" priority className="mt-2 w-56" />
+        <Illustration name="wave" priority className="mt-2 w-56 md:w-72 lg:w-96" />
       </BrandBand>
       <div className="sheet flex flex-1 flex-col items-center justify-between gap-8 px-6 pt-8 pb-10 text-center">
         <p className="font-display text-2xl font-bold">{m.device_home_soon()}</p>

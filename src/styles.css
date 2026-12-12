@@ -156,6 +156,14 @@
   margin-top: -1.75rem;
 }
 
+/* Écrans « vitrine » (accueil, connexion, enfant) : bandeau à gauche et contenu à droite dès la tablette paysage. */
+@utility split {
+  @apply flex min-h-dvh w-full flex-col lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)];
+  & > .sheet {
+    @apply lg:mt-0 lg:flex lg:flex-col lg:justify-center lg:rounded-none lg:px-16;
+  }
+}
+
 /* biome-ignore-start lint/complexity/noImportantStyles: doit l'emporter sur toute animation (accessibilité) */
 @media (prefers-reduced-motion: reduce) {
   *,

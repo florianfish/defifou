@@ -23,28 +23,32 @@ function ParentLayout() {
   const signOut = useSignOut()
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="band flex items-center justify-between gap-2 px-4 pt-3 pb-10">
-        <Link to="/parent" className="flex min-h-12 items-center gap-2">
-          <CircleLogo className="size-9" />
-          <span className="font-display text-xl font-extrabold">{m.app_name()}</span>
-        </Link>
-        <nav className="flex items-center gap-1">
-          {householdId && (
-            <Button asChild variant="onBand" size="lg" className="px-3">
-              <Link to="/parent/reglages" activeProps={{ className: 'bg-nuage/30' }}>
-                <span aria-hidden="true">⚙️</span>
-                <span className="sr-only sm:not-sr-only">{m.settings_nav()}</span>
-              </Link>
+    <div className="flex min-h-dvh w-full flex-col">
+      <header className="band px-4 pt-3 pb-10 md:px-8">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2">
+          <Link to="/parent" className="flex min-h-12 items-center gap-2">
+            <CircleLogo className="size-9" />
+            <span className="font-display text-xl font-extrabold">{m.app_name()}</span>
+          </Link>
+          <nav className="flex items-center gap-1">
+            {householdId && (
+              <Button asChild variant="onBand" size="lg" className="px-3">
+                <Link to="/parent/reglages" activeProps={{ className: 'bg-nuage/30' }}>
+                  <span aria-hidden="true">⚙️</span>
+                  <span className="sr-only sm:not-sr-only">{m.settings_nav()}</span>
+                </Link>
+              </Button>
+            )}
+            <Button variant="onBand" size="lg" className="px-3" onClick={() => void signOut()}>
+              {m.auth_signout()}
             </Button>
-          )}
-          <Button variant="onBand" size="lg" className="px-3" onClick={() => void signOut()}>
-            {m.auth_signout()}
-          </Button>
-        </nav>
+          </nav>
+        </div>
       </header>
-      <main className="sheet flex flex-1 flex-col gap-7 px-4 pt-7 pb-12">
-        <Outlet />
+      <main className="sheet flex flex-1 flex-col px-4 pt-7 pb-12 md:px-8">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-7 md:max-w-2xl lg:max-w-5xl">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

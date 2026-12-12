@@ -38,7 +38,7 @@ function Dashboard() {
             <p className="text-muted-foreground">{m.parent_children_empty()}</p>
           </div>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {children.map((c, i) => (
               <li key={c.id}>
                 <Link
@@ -59,7 +59,12 @@ function Dashboard() {
             ))}
           </ul>
         )}
-        <Button asChild size="xl" variant={children.length === 0 ? 'default' : 'outline'}>
+        <Button
+          asChild
+          size="xl"
+          variant={children.length === 0 ? 'default' : 'outline'}
+          className="md:self-start"
+        >
           <Link to="/parent/enfants/nouveau">＋ {m.child_add()}</Link>
         </Button>
       </section>
