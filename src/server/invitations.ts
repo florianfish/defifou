@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
-import { and, desc, eq, isNull } from 'drizzle-orm'
+import { and, count, desc, eq, isNull } from 'drizzle-orm'
 import { checkInvitation, invitationExpiresAt, invitationStatus } from '#/core/invitation'
 import { getDb } from '#/db'
-import { household, householdMember, invitation, user } from '#/db/schema'
+import { child, household, householdMember, invitation, user } from '#/db/schema'
 import { AppError } from '#/lib/app-errors'
 import { invitationIdSchema, inviteSchema, tokenSchema } from '#/lib/schemas'
 import { generateToken, hashToken } from '#/lib/tokens'
@@ -106,7 +106,7 @@ export const getInvitation = createServerFn({ method: 'GET' })
       ? checkInvitation({
           invitation: inv,
           userEmail: viewer.email,
-          userHasHousehold: (await findHouseholdId(viewer.id)) !== null,
+          userHasHousehold: await blocksInvitation(viewer.id, inv.householdId),
           now,
         })
       : null
@@ -119,6 +119,28 @@ export const getInvitation = createServerFn({ method: 'GET' })
     }
   })
 
+/**
+ * Foyer actuel de l'utilisateur, et s'il peut être abandonné sans rien perdre : aucun enfant
+ * (même archivé) et l'utilisateur seul membre. C'est le cas d'un parent qui s'est inscrit
+ * et a créé son foyer avant d'ouvrir l'invitation de son coparent.
+ */
+async function currentHousehold(userId: string): Promise<{ id: string; disposable: boolean } | null> {
+  const householdId = await findHouseholdId(userId)
+  if (!householdId) return null
+  const db = getDb()
+  const [children, members] = await Promise.all([
+    db.select({ n: count() }).from(child).where(eq(child.householdId, householdId)).get(),
+    db.select({ n: count() }).from(householdMember).where(eq(householdMember.householdId, householdId)).get(),
+  ])
+  return { id: householdId, disposable: (children?.n ?? 0) === 0 && (members?.n ?? 0) <= 1 }
+}
+
+/** Un foyer vide n'empêche pas d'accepter une invitation : il sera remplacé. */
+async function blocksInvitation(userId: string, invitedHouseholdId: string): Promise<boolean> {
+  const current = await currentHousehold(userId)
+  return current !== null && current.id !== invitedHouseholdId && !current.disposable
+}
+
 export const acceptInvitation = createServerFn({ method: 'POST' })
   .validator(tokenSchema)
   .handler(async ({ data }) => {
@@ -128,7 +150,7 @@ export const acceptInvitation = createServerFn({ method: 'POST' })
     const refusal = checkInvitation({
       invitation: inv,
       userEmail: me.email,
-      userHasHousehold: (await findHouseholdId(me.id)) !== null,
+      userHasHousehold: await blocksInvitation(me.id, inv.householdId),
       now: new Date(),
     })
     switch (refusal) {
@@ -142,13 +164,19 @@ export const acceptInvitation = createServerFn({ method: 'POST' })
         throw new Error(AppError.alreadyInHousehold)
     }
     const db = getDb()
+    const previous = await currentHousehold(me.id)
+    if (previous?.id === inv.householdId) throw new Error(AppError.alreadyInHousehold)
     // Usage unique : l'UPDATE conditionnel passe en premier ; la clé primaire du membre bloque tout doublon.
-    await db.batch([
-      db
-        .update(invitation)
-        .set({ acceptedAt: new Date() })
-        .where(and(eq(invitation.id, inv.id), isNull(invitation.acceptedAt))),
-      db.insert(householdMember).values({ householdId: inv.householdId, userId: me.id }),
-    ])
+    const accept = db
+      .update(invitation)
+      .set({ acceptedAt: new Date() })
+      .where(and(eq(invitation.id, inv.id), isNull(invitation.acceptedAt)))
+    const join = db.insert(householdMember).values({ householdId: inv.householdId, userId: me.id })
+    if (previous?.disposable) {
+      // Foyer vide créé par erreur : supprimé dans le même lot (cascade sur le membre et ses invitations).
+      await db.batch([db.delete(household).where(eq(household.id, previous.id)), accept, join])
+    } else {
+      await db.batch([accept, join])
+    }
     return { householdId: inv.householdId }
   })
