@@ -156,6 +156,11 @@
   margin-top: -1.75rem;
 }
 
+/* Ombre pleine décalée des éléments « jouet » (cartes, pastilles), assortie aux boutons. */
+@utility toy-shadow {
+  box-shadow: 0 4px 0 0 color-mix(in srgb, var(--encre) 10%, transparent);
+}
+
 /* Écrans « vitrine » (accueil, connexion, enfant) : bandeau à gauche et contenu à droite dès la tablette paysage. */
 @utility split {
   @apply flex min-h-dvh w-full flex-col lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)];
