@@ -124,5 +124,7 @@
   "invite_error_accepted": "Cette invitation a déjà été utilisée.",
   "invite_error_email_mismatch": "Cette invitation est destinée à une autre adresse e-mail.",
   "invite_error_self": "Tu ne peux pas t'inviter toi-même.",
-  "invite_error_already_member": "Cette personne fait déjà partie du foyer."
+  "invite_error_already_member": "Cette personne fait déjà partie du foyer.",
+  "not_found_title": "Oups, page introuvable",
+  "not_found_text": "Fou a cherché partout, mais cette page n'existe pas."
 }

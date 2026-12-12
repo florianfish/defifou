@@ -124,5 +124,7 @@
   "invite_error_accepted": "This invitation has already been used.",
   "invite_error_email_mismatch": "This invitation is for another email address.",
   "invite_error_self": "You can't invite yourself.",
-  "invite_error_already_member": "This person is already in the household."
+  "invite_error_already_member": "This person is already in the household.",
+  "not_found_title": "Oops, page not found",
+  "not_found_text": "Fou looked everywhere, but this page does not exist."
 }

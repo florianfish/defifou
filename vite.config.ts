@@ -7,6 +7,8 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  // Les worktrees des agents (.claude/worktrees) ne doivent pas déclencher de rechargement.
+  server: { watch: { ignored: ['**/.claude/**'] } },
   plugins: [
     paraglideVitePlugin({
       project: './project.inlang',
