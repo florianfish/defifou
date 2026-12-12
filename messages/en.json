@@ -274,13 +274,8 @@
   "challenge_difficulty_hard": "Hard",
   "challenge_points": [
     {
-      "declarations": [
-        "input points",
-        "local pointsPlural = points: plural"
-      ],
-      "selectors": [
-        "pointsPlural"
-      ],
+      "declarations": ["input points", "local pointsPlural = points: plural"],
+      "selectors": ["pointsPlural"],
       "match": {
         "pointsPlural=one": "{points} pt",
         "pointsPlural=other": "{points} pts"
@@ -295,13 +290,8 @@
   "challenge_summary_daily": "Every day",
   "challenge_summary_weekly": [
     {
-      "declarations": [
-        "input count",
-        "local countPlural = count: plural"
-      ],
-      "selectors": [
-        "countPlural"
-      ],
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
       "match": {
         "countPlural=one": "Once a week",
         "countPlural=other": "{count} times a week"

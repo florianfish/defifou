@@ -182,28 +182,28 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ## Phase 6 — Parcours enfant
 
-- [ ] Écran « **Mes défis du jour** » : grosses cartes, emoji, statut, compteur hebdomadaire.
-- [ ] Bouton « **Je l'ai fait !** » : crée une `completion` en attente, avec une micro-animation d'encouragement.
-- [ ] Onglet « **Hier** » pour le rattrapage J-1.
-- [ ] **Défi improvisé** : titre court et emoji.
-- [ ] **Minuteur visuel** : disque qui se vide, plein écran, son de fin facultatif, maintien de l'écran allumé (Wake Lock API).
-- [ ] En-tête permanent : cercle actuel, rang, progression vers le rang suivant, série, **temps d'écran gagné aujourd'hui**.
-- [ ] Rafraîchissement via TanStack Query (au retour au premier plan et toutes les 60 s), sans temps réel en v1.
+- [x] Écran « **Mes défis du jour** » : grosses cartes, emoji, statut, compteur hebdomadaire.
+- [x] Bouton « **Je l'ai fait !** » : crée une `completion` en attente, avec une micro-animation d'encouragement.
+- [x] Onglet « **Hier** » pour le rattrapage J-1.
+- [x] **Défi improvisé** : titre court et emoji.
+- [x] **Minuteur visuel** : disque qui se vide, plein écran, son de fin facultatif, maintien de l'écran allumé (Wake Lock API).
+- [x] En-tête permanent : cercle actuel, rang, progression vers le rang suivant, série, **temps d'écran gagné aujourd'hui**.
+- [x] Rafraîchissement via TanStack Query (au retour au premier plan et toutes les 60 s), sans temps réel en v1.
 
 ---
 
 ## Phase 7 — Validation parent et notifications
 
-- [ ] Abonnement push côté parent, demandé après l'installation de la PWA (iOS l'exige) ; le service worker gère `push` et `notificationclick`.
-- [ ] Déclaration par l'enfant : envoi d'un push à **tous les parents du foyer** via PushForge. Les abonnements expirés (404 ou 410) sont supprimés.
-- [ ] **File de validation** : liste des défis en attente, toutes catégories d'enfants confondues.
+- [x] Abonnement push côté parent, demandé après l'installation de la PWA (iOS l'exige) ; le service worker gère `push` et `notificationclick`.
+- [x] Déclaration par l'enfant : envoi d'un push à **tous les parents du foyer** via PushForge. Les abonnements expirés (404 ou 410) sont supprimés.
+- [x] **File de validation** : liste des défis en attente, toutes catégories d'enfants confondues.
   - Boutons « Valider » et « Refuser » en un tap, mot facultatif.
   - Pour un défi improvisé : choix de la difficulté en validant.
-- [ ] Actions directement depuis la notification :
-  - **Android** : boutons « Valider » et « Voir » dans la notification.
+- [x] Actions directement depuis la notification (à confirmer sur un vrai iPhone en production) :
+  - **Android** : boutons d'action non faits (facultatifs) ; un tap ouvre l'écran de validation.
   - **iOS** : la notification web ne prend pas en charge les boutons d'action. Un tap ouvre directement l'écran de validation de ce défi, puis un tap valide.
-- [ ] Refus sans pénalité : le défi redevient « à faire ».
-- [ ] Idempotence : deux parents qui valident en même temps ne produisent qu'une seule validation.
+- [x] Refus sans pénalité : le défi redevient « à faire ».
+- [x] Idempotence : deux parents qui valident en même temps ne produisent qu'une seule validation.
 
 ---
 

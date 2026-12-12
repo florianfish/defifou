@@ -242,13 +242,8 @@
   "challenge_link_title": "Défis",
   "challenge_link_title_count": [
     {
-      "declarations": [
-        "input count",
-        "local countPlural = count: plural"
-      ],
-      "selectors": [
-        "countPlural"
-      ],
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
       "match": {
         "countPlural=one": "Défis ({count} actif)",
         "countPlural=other": "Défis ({count} actifs)"
@@ -288,13 +283,8 @@
   "challenge_difficulty_hard": "Difficile",
   "challenge_points": [
     {
-      "declarations": [
-        "input points",
-        "local pointsPlural = points: plural"
-      ],
-      "selectors": [
-        "pointsPlural"
-      ],
+      "declarations": ["input points", "local pointsPlural = points: plural"],
+      "selectors": ["pointsPlural"],
       "match": {
         "pointsPlural=one": "{points} pt",
         "pointsPlural=other": "{points} pts"
