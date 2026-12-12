@@ -3,6 +3,9 @@ import { computeProgress, diffProgress, type ValidatedCompletion } from './circl
 import { addDays, weekdayIndex } from './days'
 import { DEFAULT_SETTINGS, type Difficulty, MAX_CIRCLE } from './settings'
 
+// Rappel du calibrage par défaut (en points, 10 points = 1 cercle) :
+// gains 5 / 8 / 12 ; séries 3 j → 10, 7 j → 30, 30 j → 100 (puis tous les 30 j) ; décroissance 10.
+
 const D0 = '2026-01-01'
 const day = (n: number) => addDays(D0, n)
 
@@ -11,7 +14,7 @@ function on(n: number, count = 1, difficulty: Difficulty = 1): ValidatedCompleti
   return Array.from({ length: count }, () => ({ day: day(n), difficulty }))
 }
 
-/** Un défi facile par jour, pour chaque jour listé. */
+/** Un défi facile (5 points) par jour, pour chaque jour listé. */
 function onDays(days: number[], difficulty: Difficulty = 1): ValidatedCompletion[] {
   return days.flatMap((n) => on(n, 1, difficulty))
 }
@@ -27,77 +30,113 @@ function progress(completions: ValidatedCompletion[], todayIndex: number, milest
   })
 }
 
+/**
+ * Simule un an de défis à partir d'un lundi : `perDay` défis de difficulté `difficulty`
+ * les jours de la semaine d'index < `daysPerWeek` (lundi = 0).
+ */
+function simulateYear(perDay: number, difficulty: Difficulty, daysPerWeek: number) {
+  const start = '2026-01-05' // un lundi
+  const completions: ValidatedCompletion[] = []
+  for (let i = 0; i < 365; i++) {
+    const d = addDays(start, i)
+    if (weekdayIndex(d) >= daysPerWeek) continue
+    for (let k = 0; k < perDay; k++) completions.push({ day: d, difficulty })
+  }
+  return computeProgress({
+    settings: DEFAULT_SETTINGS,
+    completions,
+    milestoneCircles: [],
+    today: addDays(start, 364),
+  })
+}
+
 describe('computeProgress — base', () => {
   it('sans completion : niveau 0 et timeline vide', () => {
     const p = progress([], 10)
-    expect(p).toMatchObject({ level: 0, streak: 0, maxReached: 0, floor: 0, daysIdle: 0, timeline: [] })
+    expect(p).toMatchObject({ level: 0, points: 0, circleProgress: 0, streak: 0, maxReached: 0, floor: 0 })
+    expect(p.timeline).toEqual([])
     expect(p.rank.name).toBe('Apprenti Fou')
     expect(p.unlockedMilestones).toEqual([])
   })
 
-  it('additionne les gains selon la difficulté', () => {
-    const p = progress([...on(0, 1, 1), ...on(0, 1, 2), ...on(0, 1, 3)], 0)
-    expect(p.level).toBe(6)
-    expect(p.timeline).toEqual([{ day: D0, level: 6, gained: 6, bonus: 0, decay: 0, streak: 1 }])
+  it('additionne les gains en points et dérive le niveau en cercles', () => {
+    const p = progress([...on(0, 1, 1), ...on(0, 1, 2), ...on(0, 1, 3)], 0) // 5 + 8 + 12
+    expect(p.points).toBe(25)
+    expect(p.level).toBe(2)
+    expect(p.circleProgress).toBe(0.5)
+    expect(p.timeline).toEqual([{ day: D0, level: 2, points: 25, gained: 25, bonus: 0, decay: 0, streak: 1 }])
   })
 
   it('ignore les completions postérieures à aujourd’hui', () => {
-    expect(progress([...on(0), ...on(5, 10)], 2).level).toBe(1)
+    expect(progress([...on(0), ...on(5, 10)], 2).points).toBe(5)
   })
 })
 
 describe('computeProgress — grâce et décroissance', () => {
-  it('2 jours sans perte, −1 le 3e jour, puis −1 par jour', () => {
-    const p = progress(on(0, 4, 3), 6) // 12 cercles le jour 0
+  it('2 jours sans perte, −10 points le 3e jour, puis −10 par jour', () => {
+    const p = progress(on(0, 10, 3), 6) // 120 points le jour 0
+    expect(p.timeline.map((t) => t.points)).toEqual([120, 120, 120, 110, 100, 90, 90])
     expect(p.timeline.map((t) => t.level)).toEqual([12, 12, 12, 11, 10, 9, 9])
-    expect(p.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 1, 1, 1, 0])
+    expect(p.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 10, 10, 10, 0])
     // Aujourd'hui (jour 6) n'est pas fini : pas encore compté comme inactif.
     expect(p.daysIdle).toBe(5)
-    expect(p.level).toBe(9)
   })
 
   it('un défi validé arrête la décroissance et remet la grâce à zéro', () => {
-    const p = progress([...on(0, 4, 3), ...on(5)], 9)
-    expect(p.timeline.map((t) => t.level)).toEqual([12, 12, 12, 11, 10, 11, 11, 11, 10, 10])
+    const p = progress([...on(0, 10, 3), ...on(5)], 9)
+    expect(p.timeline.map((t) => t.points)).toEqual([120, 120, 120, 110, 100, 105, 105, 105, 95, 95])
   })
 })
 
 describe('computeProgress — bornes', () => {
-  it('plafonne à 1000', () => {
+  it('plafonne à 1000 cercles, soit 10 000 points', () => {
     const p = progress(
       range(0, 399).flatMap((n) => on(n, 4, 3)),
       399,
     )
+    expect(p.points).toBe(MAX_CIRCLE * DEFAULT_SETTINGS.pointsPerCircle)
+    expect(p.points).toBe(10_000)
     expect(p.level).toBe(MAX_CIRCLE)
     expect(p.maxReached).toBe(MAX_CIRCLE)
-    expect(Math.max(...p.timeline.map((t) => t.level))).toBe(MAX_CIRCLE)
+    expect(Math.max(...p.timeline.map((t) => t.points))).toBe(10_000)
     expect(p.rank.name).toBe('Légende Fou')
     expect(p.progressToNextRank).toBe(1)
+    expect(p.circleProgress).toBe(1)
   })
 
   it('ne descend pas sous 0', () => {
-    const p = progress(on(0), 30)
+    const p = progress(on(0, 4, 3), 30) // 48 points
+    expect(p.points).toBe(0)
     expect(p.level).toBe(0)
-    expect(p.maxReached).toBe(1)
-    expect(p.timeline.every((t) => t.level >= 0)).toBe(true)
+    expect(p.maxReached).toBe(4)
+    expect(p.timeline.every((t) => t.points >= 0)).toBe(true)
   })
 
-  it('plancher de palier : 50 atteint avec un palier à 50, puis 30 jours d’inactivité → reste à 50', () => {
-    const completions = on(0, 25, 2) // 50 cercles le jour 0
+  it('plancher de palier : 50 cercles atteints avec un palier à 50, puis 30 jours d’inactivité → reste à 500 points', () => {
+    const completions = on(0, 100, 1) // 500 points = 50 cercles le jour 0
     const withMilestone = progress(completions, 31, [50, 100])
+    expect(withMilestone.points).toBe(500)
     expect(withMilestone.level).toBe(50)
     expect(withMilestone.floor).toBe(50)
     expect(withMilestone.unlockedMilestones).toEqual([50])
     expect(withMilestone.daysIdle).toBe(30)
-    // Sans palier, la décroissance s'applique (30 jours inactifs − 2 de grâce).
-    expect(progress(completions, 31).level).toBe(22)
+    // Sans palier, la décroissance s'applique (30 jours inactifs − 2 de grâce = 28 × 10 points).
+    expect(progress(completions, 31).points).toBe(220)
   })
 
   it('le plancher est le plus grand palier atteint', () => {
-    const p = progress([...on(0, 25, 3)], 40, [10, 60, 70, 200]) // 75 cercles
+    const p = progress(on(0, 63, 3), 40, [10, 60, 70, 200]) // 756 points = 75 cercles
+    expect(p.maxReached).toBe(75)
     expect(p.floor).toBe(70)
-    expect(p.level).toBe(70)
+    expect(p.points).toBe(700)
     expect(p.unlockedMilestones).toEqual([10, 60, 70])
+  })
+
+  it('un palier n’est atteint qu’avec le cercle complet', () => {
+    const p = progress(on(0, 99, 1), 31, [50]) // 495 points = 49 cercles
+    expect(p.maxReached).toBe(49)
+    expect(p.unlockedMilestones).toEqual([])
+    expect(p.floor).toBe(0)
   })
 })
 
@@ -106,20 +145,20 @@ describe('computeProgress — séries', () => {
     const p = progress(onDays(range(0, 89)), 89)
     const bonuses = p.timeline.flatMap((t, i) => (t.bonus > 0 ? [[i + 1, t.bonus]] : []))
     expect(bonuses).toEqual([
-      [3, 2],
-      [7, 5],
-      [30, 15],
-      [60, 15],
-      [90, 15],
+      [3, 10],
+      [7, 30],
+      [30, 100],
+      [60, 100],
+      [90, 100],
     ])
     expect(p.streak).toBe(90)
-    expect(p.level).toBe(90 + 2 + 5 + 15 + 15 + 15)
+    expect(p.points).toBe(90 * 5 + 10 + 30 + 100 + 100 + 100)
   })
 
   it('une série cassée retombe à 0 sans pénalité', () => {
     const p = progress(onDays([0, 1, 3]), 3)
     expect(p.timeline.map((t) => t.streak)).toEqual([1, 2, 0, 1])
-    expect(p.timeline.map((t) => t.level)).toEqual([1, 2, 2, 3])
+    expect(p.timeline.map((t) => t.points)).toEqual([5, 10, 10, 15])
     expect(p.timeline.every((t) => t.decay === 0)).toBe(true)
   })
 
@@ -127,7 +166,7 @@ describe('computeProgress — séries', () => {
     const p = progress(onDays(range(0, 4)), 5)
     expect(p.streak).toBe(5)
     expect(p.daysIdle).toBe(0)
-    expect(p.level).toBe(5 + 2)
+    expect(p.points).toBe(25 + 10)
     expect(p.timeline.at(-1)).toMatchObject({ day: day(5), gained: 0, decay: 0, streak: 5 })
   })
 })
@@ -136,47 +175,53 @@ describe('computeProgress — rétroactivité', () => {
   it('une validation tardive est rattachée à son jour et réécrit le passé', () => {
     const before = progress(onDays([0, 1, 3, 4]), 5)
     expect(before.timeline.map((t) => t.streak)).toEqual([1, 2, 0, 1, 2, 2])
-    expect(before.level).toBe(4)
+    expect(before.points).toBe(20)
 
     // Le parent valide le jour 5 un défi déclaré le jour 2.
     const after = progress(onDays([0, 1, 3, 4, 2]), 5)
     expect(after.timeline.map((t) => t.streak)).toEqual([1, 2, 3, 4, 5, 5])
-    expect(after.timeline[2]).toMatchObject({ day: day(2), gained: 1, bonus: 2 })
-    expect(after.level).toBe(5 + 2)
+    expect(after.timeline[2]).toMatchObject({ day: day(2), gained: 5, bonus: 10 })
+    expect(after.points).toBe(25 + 10)
   })
 
   it('une validation tardive annule une décroissance passée', () => {
     const before = progress([...on(0, 10, 2), ...on(6)], 6)
-    expect(before.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 1, 1, 1, 0])
+    expect(before.timeline.map((t) => t.decay)).toEqual([0, 0, 0, 10, 10, 10, 0])
     const after = progress([...on(0, 10, 2), ...on(3), ...on(6)], 6)
     expect(after.timeline.every((t) => t.decay === 0)).toBe(true)
-    expect(after.level).toBe(22)
+    expect(after.points).toBe(90)
   })
 })
 
 describe('diffProgress', () => {
   it('détecte gain, rank_up et milestone', () => {
-    const before = progress(on(0, 49, 2), 1, [100]) // 98
-    const after = progress([...on(0, 49, 2), ...on(1, 2, 2)], 1, [100]) // 102
+    const before = progress(on(0, 196, 1), 1, [100]) // 980 points = 98 cercles
+    const after = progress([...on(0, 196, 1), ...on(1, 4, 1)], 1, [100]) // 1000 points = 100 cercles
     expect(diffProgress(before, after)).toEqual([
-      { type: 'gain', delta: 4 },
+      { type: 'gain', delta: 2, pointsDelta: 20 },
       { type: 'rank_up', rank: expect.objectContaining({ index: 1, name: 'Explorateur' }) },
       { type: 'milestone', circle: 100 },
     ])
   })
 
   it('détecte un bonus de série', () => {
-    const before = progress(onDays([0, 1]), 2)
-    const after = progress(onDays([0, 1, 2]), 2)
+    const before = progress(onDays([0, 1]), 2) // 10 points
+    const after = progress(onDays([0, 1, 2]), 2) // 25 points
     expect(diffProgress(before, after)).toEqual([
-      { type: 'gain', delta: 3 },
-      { type: 'streak_bonus', day: day(2), streak: 3, bonus: 2 },
+      { type: 'gain', delta: 1, pointsDelta: 15 },
+      { type: 'streak_bonus', day: day(2), streak: 3, bonus: 10 },
     ])
+  })
+
+  it('signale un gain de points même sans nouveau cercle complet', () => {
+    const before = progress(on(0, 2, 1), 0) // 10 points
+    const after = progress(on(0, 3, 1), 0) // 15 points
+    expect(diffProgress(before, after)).toEqual([{ type: 'gain', delta: 0, pointsDelta: 5 }])
   })
 
   it('émet un rank_up par rang franchi', () => {
     const before = progress([], 0)
-    const after = progress(on(0, 70, 3), 0) // 210
+    const after = progress(on(0, 175, 3), 0) // 2100 points = 210 cercles
     const ranks = diffProgress(before, after).filter((e) => e.type === 'rank_up')
     expect(ranks.map((e) => e.type === 'rank_up' && e.rank.name)).toEqual(['Explorateur', 'Aventurier'])
   })
@@ -188,23 +233,25 @@ describe('diffProgress', () => {
 })
 
 describe('simulation sur un an', () => {
-  it('4 défis moyens par jour, 6 jours sur 7 : entre 800 et 1000, jamais au-delà de 1000', () => {
-    const start = '2026-01-05' // un lundi
-    const completions: ValidatedCompletion[] = []
-    for (let i = 0; i < 365; i++) {
-      const d = addDays(start, i)
-      if (weekdayIndex(d) === 6) continue // repos le dimanche
-      for (let k = 0; k < 4; k++) completions.push({ day: d, difficulty: 2 })
-    }
-    const p = computeProgress({
-      settings: DEFAULT_SETTINGS,
-      completions,
-      milestoneCircles: [],
-      today: addDays(start, 364),
-    })
+  it('4 défis moyens par jour, 6 jours sur 7 : 1000 atteint en fin d’année, jamais au-delà', () => {
+    const p = simulateYear(4, 2, 6)
     expect(p.timeline).toHaveLength(365)
-    expect(p.level).toBeGreaterThanOrEqual(800)
-    expect(p.level).toBeLessThanOrEqual(MAX_CIRCLE)
     expect(p.timeline.every((t) => t.level <= MAX_CIRCLE)).toBe(true)
+    // Pas de Légende Fou avant la fin d'année.
+    expect(p.timeline[299]?.level).toBeLessThan(MAX_CIRCLE)
+    const reachedDay = p.timeline.findIndex((t) => t.level >= MAX_CIRCLE) + 1
+    if (reachedDay > 0) {
+      expect(reachedDay).toBeGreaterThanOrEqual(320)
+      expect(reachedDay).toBeLessThanOrEqual(365)
+    } else {
+      expect(p.level).toBeGreaterThanOrEqual(950)
+    }
+  })
+
+  it('2 défis faciles par jour, 5 jours sur 7 : progression modeste', () => {
+    const p = simulateYear(2, 1, 5)
+    expect(p.timeline.every((t) => t.decay === 0)).toBe(true) // le week-end reste dans la grâce
+    expect(p.level).toBeGreaterThan(250)
+    expect(p.level).toBeLessThan(400)
   })
 })
