@@ -242,8 +242,13 @@
   "challenge_link_title": "Défis",
   "challenge_link_title_count": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Défis ({count} actif)",
         "countPlural=other": "Défis ({count} actifs)"
@@ -283,8 +288,13 @@
   "challenge_difficulty_hard": "Difficile",
   "challenge_points": [
     {
-      "declarations": ["input points", "local pointsPlural = points: plural"],
-      "selectors": ["pointsPlural"],
+      "declarations": [
+        "input points",
+        "local pointsPlural = points: plural"
+      ],
+      "selectors": [
+        "pointsPlural"
+      ],
       "match": {
         "pointsPlural=one": "{points} pt",
         "pointsPlural=other": "{points} pts"
@@ -400,5 +410,72 @@
   "validation_back_dashboard": "Retour au tableau de bord",
   "validation_page_title": "Valider un défi",
   "validation_note_quote": "« {note} »",
-  "validation_someone": "un autre parent"
+  "validation_someone": "un autre parent",
+  "today_page_title": "Mes défis du jour",
+  "today_title": "Mes défis du jour",
+  "today_title_yesterday": "Mes défis d'hier",
+  "today_tabs_label": "Choisir le jour",
+  "today_tab_today": "Aujourd'hui",
+  "today_tab_yesterday": "Hier",
+  "today_yesterday_hint": "Tu as oublié de déclarer un défi hier ? Pas de souci : tu peux encore le faire aujourd'hui.",
+  "today_done_count": "{done} sur {total} déjà faits",
+  "today_all_done_title": "Tout est fait, bravo !",
+  "today_all_done_text": "Tes parents vont valider tes défis. Tu peux être fier de toi !",
+  "today_status_pending": "En attente de validation",
+  "today_status_validated": "Validé !",
+  "today_status_refused": "Pas validé cette fois : tu peux réessayer !",
+  "today_week_count": "{count}/{target} cette semaine",
+  "today_parent_note": "Le mot de ton parent : « {note} »",
+  "today_empty_title": "Pas de défi prévu aujourd'hui",
+  "today_empty_text": "Profite bien de ta journée ! Si tu fais quelque chose de chouette, ajoute-le en bonus.",
+  "today_empty_yesterday_title": "Rien à rattraper pour hier",
+  "today_empty_yesterday_text": "Aucun défi n'était prévu hier. Tu peux quand même ajouter un bonus.",
+  "today_improvised_badge": "Bonus",
+  "today_loading": "Chargement de tes défis…",
+  "today_error": "Oups, impossible de charger tes défis. Réessaie dans un instant.",
+  "today_retry": "Réessayer",
+  "today_progress_title": "Ma progression",
+  "today_rank_label": "Mon rang",
+  "today_more_title": "Autres options",
+  "declare_button": "Je l'ai fait !",
+  "declare_sending": "J'envoie…",
+  "declare_cheer_1": "Super boulot !",
+  "declare_cheer_2": "Trop fort !",
+  "declare_cheer_3": "Génial, continue comme ça !",
+  "declare_cheer_4": "Tu assures !",
+  "declare_sent": "C'est envoyé à tes parents.",
+  "declare_error_day_closed": "Ce jour est passé : on peut déclarer seulement pour aujourd'hui ou hier.",
+  "declare_error_already": "Tu l'as déjà déclaré ! Un parent va bientôt le valider.",
+  "declare_error_not_due": "Ce défi n'est pas prévu pour ce jour-là.",
+  "declare_error_unavailable": "Ce défi n'est plus disponible. Demande à un parent !",
+  "declare_error_generic": "Oups, ça n'a pas marché. Réessaie !",
+  "improv_open": "J'ai fait autre chose !",
+  "improv_open_hint": "Une bonne action en plus ? Raconte-la !",
+  "improv_dialog_title": "J'ai fait autre chose !",
+  "improv_dialog_text": "Écris ce que tu as fait et choisis un emoji. Un parent le validera.",
+  "improv_dialog_text_yesterday": "Écris ce que tu as fait hier et choisis un emoji. Un parent le validera.",
+  "improv_title_label": "Qu'est-ce que tu as fait ?",
+  "improv_title_placeholder": "J'ai aidé à mettre la table",
+  "improv_title_count": "{count} sur {max} caractères",
+  "improv_emoji_label": "Choisis un emoji",
+  "improv_submit": "Je l'ai fait !",
+  "improv_cancel": "Annuler",
+  "improv_error_title_required": "Écris ce que tu as fait.",
+  "improv_error_title_long": "{max} caractères maximum.",
+  "timer_open": "{minutes} min",
+  "timer_open_label": "Lancer le minuteur de {minutes} minutes",
+  "timer_dialog_label": "Minuteur : {title}",
+  "timer_ready": "Prêt ? Lance le minuteur quand tu commences.",
+  "timer_running": "C'est parti, tu peux le faire !",
+  "timer_paused": "En pause",
+  "timer_start": "C'est parti !",
+  "timer_pause": "Pause",
+  "timer_resume": "Reprendre",
+  "timer_stop": "Arrêter",
+  "timer_close": "Fermer le minuteur",
+  "timer_sound": "Son à la fin",
+  "timer_remaining_label": "Temps restant : {time}",
+  "timer_done_title": "Temps écoulé !",
+  "timer_done_text": "Tu as réussi ton défi ?",
+  "timer_done_later": "Pas encore"
 }

@@ -1,69 +1,235 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 import { BrandBand } from '#/components/brand-band'
+import { ChallengeCard, ImprovisedCard } from '#/components/child/challenge-card'
+import { childErrorMessage, isDeviceRequired } from '#/components/child/child-errors'
+import { ImprovisedDialog } from '#/components/child/improvised-dialog'
+import { NotMyDevice } from '#/components/child/not-my-device'
+import { ProgressPanel } from '#/components/child/progress-panel'
 import { Illustration } from '#/components/illustration'
 import { Button } from '#/components/ui/button'
 import { deviceSessionQuery } from '#/lib/queries'
+import type { ChildDayTab } from '#/lib/schemas'
+import { type ChildToday, childTodayKey, childTodayQuery } from '#/lib/today-queries'
+import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
-import { unpairCurrentDevice } from '#/server/devices'
+import { declareImprovised } from '#/server/today'
+
+interface Search {
+  /** `?jour=hier` : onglet de rattrapage de la veille. */
+  jour?: 'hier'
+}
 
 export const Route = createFileRoute('/enfant/')({
-  head: () => ({ meta: [{ title: m.app_name() }] }),
-  component: ChildHome,
+  validateSearch: (search: Record<string, unknown>): Search =>
+    search.jour === 'hier' ? { jour: 'hier' } : {},
+  loaderDeps: ({ search }) => ({ tab: (search.jour === 'hier' ? 'yesterday' : 'today') as ChildDayTab }),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(childTodayQuery(deps.tab)),
+  head: () => ({ meta: [{ title: `${m.today_page_title()} · ${m.app_name()}` }] }),
+  component: ChildTodayScreen,
 })
 
-/** Bouton discret : efface le cookie et révoque l'appareil courant, après confirmation. */
-function NotMyDevice({ name }: { name: string }) {
-  const [confirming, setConfirming] = useState(false)
-  const queryClient = useQueryClient()
-  const router = useRouter()
-  const unpair = useMutation({
-    mutationFn: () => unpairCurrentDevice(),
-    onSuccess: async () => {
-      queryClient.removeQueries({ queryKey: deviceSessionQuery.queryKey })
-      await router.navigate({ to: '/appairer' })
-    },
-  })
-
-  if (!confirming) {
-    return (
-      <Button variant="ghost" size="lg" className="text-muted-foreground" onClick={() => setConfirming(true)}>
-        {m.device_not_mine()}
-      </Button>
-    )
-  }
+/** Bascule Aujourd'hui / Hier : deux gros onglets, liens réels (`?jour=hier`). */
+function DayTabs({ tab }: { tab: ChildDayTab }) {
+  const tabs = [
+    { key: 'today' as const, label: m.today_tab_today(), search: {} },
+    { key: 'yesterday' as const, label: m.today_tab_yesterday(), search: { jour: 'hier' as const } },
+  ]
   return (
-    <div className="flex w-full flex-col gap-3 rounded-2xl bg-nuage p-4">
-      <p>{m.device_not_mine_text({ name })}</p>
-      <Button variant="destructive" size="lg" disabled={unpair.isPending} onClick={() => unpair.mutate()}>
-        {m.device_not_mine_confirm()}
-      </Button>
-      <Button variant="ghost" size="lg" onClick={() => setConfirming(false)}>
-        {m.device_not_mine_cancel()}
-      </Button>
+    <nav
+      aria-label={m.today_tabs_label()}
+      className="inline-flex w-fit gap-1 rounded-2xl bg-nuage p-1.5 toy-shadow"
+    >
+      {tabs.map((t) => {
+        const active = t.key === tab
+        return (
+          <Link
+            key={t.key}
+            to="/enfant"
+            search={t.search}
+            replace
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+              'inline-flex min-h-12 items-center rounded-xl px-6 font-display text-lg font-bold transition-colors',
+              active ? 'bg-lilas text-nuage' : 'text-encre hover:bg-lilas-soft',
+            )}
+          >
+            {t.label}
+          </Link>
+        )
+      })}
+    </nav>
+  )
+}
+
+/** Tuile « J'ai fait autre chose ! », dernière case de la grille. */
+function ImprovTile({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border-[3px] border-dashed border-lilas/50 bg-lilas-soft/50 p-6 text-center transition-colors hover:border-lilas hover:bg-lilas-soft active:translate-y-[2px]"
+    >
+      <span
+        aria-hidden="true"
+        className="grid size-16 place-items-center rounded-full bg-lilas text-4xl text-nuage toy-shadow transition-transform group-hover:scale-105"
+      >
+        ✨
+      </span>
+      <span className="font-display text-xl font-extrabold">{m.improv_open()}</span>
+      <span className="text-sm text-muted-foreground">{m.improv_open_hint()}</span>
+    </button>
+  )
+}
+
+function EmptyState({ yesterday }: { yesterday: boolean }) {
+  return (
+    <div className="col-span-full flex flex-col items-center gap-3 rounded-3xl bg-nuage px-6 py-8 text-center toy-shadow md:flex-row md:text-left">
+      <Illustration name={yesterday ? 'empty' : 'rest'} className="w-40 md:w-48" />
+      <div className="flex flex-col gap-2">
+        <h3 className="text-2xl font-extrabold">
+          {yesterday ? m.today_empty_yesterday_title() : m.today_empty_title()}
+        </h3>
+        <p className="text-muted-foreground">
+          {yesterday ? m.today_empty_yesterday_text() : m.today_empty_text()}
+        </p>
+      </div>
     </div>
   )
 }
 
-function ChildHome() {
-  const { child } = Route.useRouteContext()
+function AllDone() {
+  return (
+    <div className="flex items-center gap-4 rounded-3xl bg-soleil-soft px-5 py-4">
+      <Illustration name="celebrate" className="w-20 shrink-0 md:w-24" />
+      <div>
+        <p className="font-display text-xl font-extrabold">{m.today_all_done_title()}</p>
+        <p className="text-sm">{m.today_all_done_text()}</p>
+      </div>
+    </div>
+  )
+}
+
+function DayContent({ data }: { data: ChildToday }) {
+  const queryClient = useQueryClient()
+  const [improvOpen, setImprovOpen] = useState(false)
+  const yesterday = data.tab === 'yesterday'
+  const total = data.challenges.length
+  const done = data.challenges.filter((c) => c.status === 'pending' || c.status === 'validated').length
+
+  const improvise = useMutation({
+    mutationFn: (values: { title: string; emoji: string }) =>
+      declareImprovised({ data: { ...values, day: data.day } }),
+    onSuccess: async () => {
+      setImprovOpen(false)
+      await queryClient.invalidateQueries({ queryKey: childTodayKey })
+    },
+  })
 
   return (
-    <main className="split">
+    <>
+      <div className="flex flex-col gap-1">
+        <h2 className="text-3xl font-extrabold md:text-4xl">
+          {yesterday ? m.today_title_yesterday() : m.today_title()}
+        </h2>
+        {total > 0 && (
+          <p className="font-semibold text-muted-foreground">{m.today_done_count({ done, total })}</p>
+        )}
+      </div>
+
+      {yesterday && (
+        <p className="rounded-2xl bg-ciel-soft px-4 py-3 font-semibold text-encre">
+          <span aria-hidden="true">🕐 </span>
+          {m.today_yesterday_hint()}
+        </p>
+      )}
+      {total > 0 && done === total && <AllDone />}
+
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {total === 0 && <EmptyState yesterday={yesterday} />}
+        {data.challenges.map((item, index) => (
+          <ChallengeCard key={`${data.day}-${item.id}`} item={item} day={data.day} index={index} />
+        ))}
+        {data.improvised.map((item) => (
+          <ImprovisedCard key={item.id} item={item} />
+        ))}
+        <ImprovTile
+          onOpen={() => {
+            improvise.reset()
+            setImprovOpen(true)
+          }}
+        />
+      </div>
+
+      <ImprovisedDialog
+        open={improvOpen}
+        yesterday={yesterday}
+        pending={improvise.isPending}
+        error={improvise.isError ? childErrorMessage(improvise.error) : null}
+        onSubmit={(values) => improvise.mutate(values)}
+        onClose={() => setImprovOpen(false)}
+      />
+    </>
+  )
+}
+
+function ChildTodayScreen() {
+  const { child } = Route.useRouteContext()
+  const { tab } = Route.useLoaderDeps()
+  const { data, error, refetch, isRefetching } = useQuery(childTodayQuery(tab))
+  const queryClient = useQueryClient()
+  const router = useRouter()
+
+  // Appareil révoqué entre-temps : retour à l'appairage.
+  useEffect(() => {
+    if (!isDeviceRequired(error)) return
+    queryClient.removeQueries({ queryKey: deviceSessionQuery.queryKey })
+    void router.navigate({ to: '/appairer' })
+  }, [error, queryClient, router])
+
+  return (
+    <main className="min-h-dvh lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]">
       <BrandBand
         tone="lilas"
-        className="flex flex-col items-center gap-2 pb-16 text-center [--rings-x:50%] [--rings-y:62%] lg:justify-center"
+        className="pb-12 [--rings-x:92%] [--rings-y:8%] md:px-8 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:pb-6 lg:[--rings-x:50%] lg:[--rings-y:30%]"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-nuage text-4xl" aria-hidden="true">
-          {child.avatar}
-        </span>
-        <h1 className="text-5xl font-extrabold">{m.device_greeting({ name: child.name })}</h1>
-        <Illustration name="wave" priority className="mt-2 w-56 md:w-72 lg:w-96" />
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 lg:flex-1">
+          <div className="flex items-center gap-4 lg:flex-col lg:text-center">
+            <span
+              className="grid size-16 shrink-0 place-items-center rounded-full bg-nuage text-4xl toy-shadow lg:size-20 lg:text-5xl"
+              aria-hidden="true"
+            >
+              {child.avatar}
+            </span>
+            <h1 className="text-3xl font-extrabold md:text-4xl">{m.device_greeting({ name: child.name })}</h1>
+          </div>
+          {data && <ProgressPanel progress={data.progress} />}
+          <Illustration name="wave" className="mx-auto mt-auto hidden w-44 lg:block xl:w-52" />
+        </div>
       </BrandBand>
-      <div className="sheet flex flex-1 flex-col items-center justify-between gap-8 px-6 pt-8 pb-10 text-center">
-        <p className="font-display text-2xl font-bold">{m.device_home_soon()}</p>
-        <NotMyDevice name={child.name} />
+
+      <div className="sheet px-4 pt-6 pb-8 sm:px-6 md:px-8 lg:mt-0 lg:rounded-none lg:px-10 lg:pt-10">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 lg:max-w-6xl">
+          <DayTabs tab={tab} />
+          {data ? (
+            <DayContent key={data.day} data={data} />
+          ) : (
+            <div className="flex flex-col items-center gap-4 rounded-3xl bg-nuage p-8 text-center toy-shadow">
+              <p role="alert" className="text-lg font-semibold">
+                {error ? m.today_error() : m.today_loading()}
+              </p>
+              {error && (
+                <Button size="lg" disabled={isRefetching} onClick={() => void refetch()}>
+                  {m.today_retry()}
+                </Button>
+              )}
+            </div>
+          )}
+          <footer className="flex justify-center pt-6">
+            <NotMyDevice name={child.name} />
+          </footer>
+        </div>
       </div>
     </main>
   )
