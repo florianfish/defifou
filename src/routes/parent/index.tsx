@@ -46,7 +46,7 @@ function Dashboard() {
             <p className="text-muted-foreground">{m.parent_children_empty()}</p>
           </div>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {children.map((c, i) => (
               <ChildCard key={c.id} child={c} index={i} />
             ))}

@@ -114,8 +114,8 @@ function ChildPage() {
         </Button>
       </div>
 
-      <div className="grid gap-7 lg:grid-cols-2 lg:items-start">
-        <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:items-start">
+        <div className="flex min-w-0 flex-col gap-5">
           <section
             aria-labelledby="child-title"
             className="toy-shadow flex flex-col gap-5 rounded-3xl bg-card px-5 py-6"

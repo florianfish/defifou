@@ -93,7 +93,7 @@ export function ChildActivity({ childId, childName }: { childId: string; childNa
   const { data, isError } = useQuery(childActivityQuery(childId))
 
   return (
-    <section aria-labelledby="activity-title" className="flex flex-col gap-3">
+    <section aria-labelledby="activity-title" className="flex min-w-0 flex-col gap-3">
       <h2 id="activity-title" className="text-2xl font-bold">
         {m.activity_title()}
       </h2>
