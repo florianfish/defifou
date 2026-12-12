@@ -17,3 +17,4 @@ todos.json
 !.env.example
 src/paraglide
 project.inlang/cache
+.claude/worktrees

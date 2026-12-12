@@ -1,11 +1,12 @@
 // Service worker Défi Fou.
 // L'app fonctionne en ligne : pas de cache applicatif, seulement une page « hors ligne »
 // et la gestion des notifications push (parents).
-const OFFLINE_CACHE = 'defifou-offline-v2'
+const OFFLINE_CACHE = 'defifou-offline-v3'
 const OFFLINE_URL = '/offline' // servi depuis public/offline.html (sans redirection)
+const OFFLINE_ASSETS = ['/icon-192.png', '/illustrations/mascot-offline.svg']
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(OFFLINE_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icon-192.png'])))
+  event.waitUntil(caches.open(OFFLINE_CACHE).then((c) => c.addAll([OFFLINE_URL, ...OFFLINE_ASSETS])))
   self.skipWaiting()
 })
 
@@ -19,8 +20,15 @@ self.addEventListener('activate', (event) => {
 })
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.mode !== 'navigate') return
-  event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)))
+  if (event.request.mode === 'navigate') {
+    event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)))
+    return
+  }
+  // Ressources de la page hors ligne (illustration, icône) : réseau d'abord, cache en secours.
+  const url = new URL(event.request.url)
+  if (url.origin === self.location.origin && OFFLINE_ASSETS.includes(url.pathname)) {
+    event.respondWith(fetch(event.request).catch(() => caches.match(url.pathname)))
+  }
 })
 
 self.addEventListener('push', (event) => {

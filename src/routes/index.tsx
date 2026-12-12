@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { CircleLogo } from '#/components/circle-logo'
+import { Illustration } from '#/components/illustration'
 import { Button } from '#/components/ui/button'
 import { m } from '#/paraglide/messages'
 
@@ -9,7 +9,7 @@ function Home() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-10 px-6 py-12 text-center">
       <div className="flex flex-col items-center gap-4">
-        <CircleLogo className="size-24" />
+        <Illustration name="wave" priority className="w-52 motion-safe:animate-[bounce_2.4s_ease-in-out_2]" />
         <h1 className="text-4xl font-extrabold tracking-tight">{m.app_name()}</h1>
         <p className="text-lg text-muted-foreground">{m.home_tagline()}</p>
       </div>

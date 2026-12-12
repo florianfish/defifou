@@ -14,7 +14,9 @@
       "!drizzle/meta",
       "!**/*.md",
       "!project.inlang/cache",
-      "!components.json"
+      "!components.json",
+      "!.claude",
+      "!public/illustrations"
     ]
   },
   "formatter": {
