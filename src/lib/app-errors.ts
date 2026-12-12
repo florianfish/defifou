@@ -17,6 +17,9 @@ export const AppError = {
   deviceRequired: 'DEVICE_REQUIRED',
   challengeHasHistory: 'CHALLENGE_HAS_HISTORY',
   challengeDatePast: 'CHALLENGE_DATE_PAST',
+  completionAlreadyHandled: 'COMPLETION_ALREADY_HANDLED',
+  validationDifficultyRequired: 'VALIDATION_DIFFICULTY_REQUIRED',
+  pushNotConfigured: 'PUSH_NOT_CONFIGURED',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -56,6 +59,12 @@ export function errorMessage(error: unknown): string {
       return m.challenge_error_has_history()
     case AppError.challengeDatePast:
       return m.challenge_error_date_past()
+    case AppError.completionAlreadyHandled:
+      return m.validation_error_already_handled()
+    case AppError.validationDifficultyRequired:
+      return m.validation_error_difficulty_required()
+    case AppError.pushNotConfigured:
+      return m.push_unconfigured()
     default:
       return m.parent_error_generic()
   }

@@ -6,6 +6,8 @@ import { getChild, listChildren } from '#/server/children'
 import { getDeviceSession, listDevices } from '#/server/devices'
 import { getHousehold, getViewer } from '#/server/household'
 import { getInvitation, listInvitations } from '#/server/invitations'
+import { getPushConfig } from '#/server/push-subscriptions'
+import { getCompletionForValidation, listPendingCompletions } from '#/server/validation'
 
 export const viewerQuery = queryOptions({ queryKey: ['viewer'], queryFn: () => getViewer() })
 
@@ -48,3 +50,24 @@ export const challengesQuery = (childId: string) =>
     queryKey: ['children', childId, 'challenges'],
     queryFn: () => listChallenges({ data: { childId } }),
   })
+
+/** File de validation du foyer : rafraîchie au retour sur l'onglet (un enfant a pu déclarer entre-temps). */
+export const pendingCompletionsQuery = queryOptions({
+  queryKey: ['completions', 'pending'],
+  queryFn: () => listPendingCompletions(),
+  staleTime: 0,
+  refetchInterval: 60_000,
+})
+
+export const completionQuery = (completionId: string) =>
+  queryOptions({
+    queryKey: ['completions', completionId],
+    queryFn: () => getCompletionForValidation({ data: { completionId } }),
+    staleTime: 0,
+  })
+
+export const pushConfigQuery = queryOptions({
+  queryKey: ['push-config'],
+  queryFn: () => getPushConfig(),
+  staleTime: Number.POSITIVE_INFINITY,
+})
