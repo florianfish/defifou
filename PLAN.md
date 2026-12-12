@@ -160,23 +160,23 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ## Phase 4 — Appairage de l'appareil enfant
 
-- [ ] Côté parent : « Relier un appareil » génère un QR code (code à usage unique, 10 min, stocké sous forme de hash).
-- [ ] Côté enfant : `/appairer` scanne le QR code ou permet de saisir le code à 6 caractères.
-- [ ] Session d'appareil : jeton long (cookie `httpOnly`, `Secure`, `SameSite=Lax`) stocké sous forme de hash dans `child_device`.
+- [x] Côté parent : « Relier un appareil » génère un QR code (code à usage unique, 10 min, stocké sous forme de hash).
+- [x] Côté enfant : `/appairer` scanne le QR code ou permet de saisir le code à 6 caractères.
+- [x] Session d'appareil : jeton long (cookie `httpOnly`, `Secure`, `SameSite=Lax`) stocké sous forme de hash dans `child_device`.
   - Cette session est **séparée de Better Auth**, car l'enfant n'a pas de compte.
-- [ ] Côté parent : liste des appareils de l'enfant et bouton « révoquer », qui invalide le jeton immédiatement.
-- [ ] Guard « appareil » : un appareil ne lit et n'écrit que les données de **son** enfant.
+- [x] Côté parent : liste des appareils de l'enfant et bouton « révoquer », qui invalide le jeton immédiatement.
+- [x] Guard « appareil » : un appareil ne lit et n'écrit que les données de **son** enfant.
 
 ---
 
 ## Phase 5 — Défis
 
 - [x] Bibliothèque `library/challenges.fr.json` (43 défis, 8 thèmes) : thème, emoji, difficulté et minuteur suggérés.
-- [ ] Ajout en un tap depuis la bibliothèque, avec personnalisation (titre, difficulté, récurrence, minuteur).
-- [ ] Création libre par le parent.
-- [ ] Formulaire de récurrence (TanStack Form et Zod) avec ses quatre types.
-- [ ] Avertissement souple au-delà de 5 défis actifs.
-- [ ] Activation, désactivation et suppression ; l'historique des `completion` est conservé.
+- [x] Ajout en un tap depuis la bibliothèque, avec personnalisation (titre, difficulté, récurrence, minuteur).
+- [x] Création libre par le parent.
+- [x] Formulaire de récurrence (TanStack Form et Zod) avec ses quatre types.
+- [x] Avertissement souple au-delà de 5 défis actifs.
+- [x] Activation, désactivation et suppression ; l'historique des `completion` est conservé.
 
 ---
 
@@ -209,11 +209,11 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
 
 ## Phase 8 — Progression, récompenses et célébrations
 
-- [ ] Récompenses de palier : CRUD par le parent (cercle et libellé), statut débloqué ou remis, bouton « Marquer comme remise ».
+- [x] Récompenses de palier : CRUD par le parent (cercle et libellé), statut débloqué ou remis, bouton « Marquer comme remise ».
 - [ ] Célébrations côté enfant à l'ouverture de l'app :
   - événements depuis `last_celebrated_at`, joués en séquence (+N cercles, bonus de série, nouveau rang, palier débloqué) ;
   - Motion, avec une version sobre si `prefers-reduced-motion`.
-- [ ] Tableau de bord parent par enfant : niveau, rang, série, temps d'écran du jour, récompenses à remettre.
+- [x] Tableau de bord parent par enfant : niveau, rang, série, temps d'écran du jour, récompenses à remettre.
 - [ ] Historique : calendrier mensuel (jours réussis), courbe des cercles (`timeline`).
 
 ---
