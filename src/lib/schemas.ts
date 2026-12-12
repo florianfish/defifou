@@ -178,3 +178,35 @@ export const updateChallengeSchema = challengeSchema(challengeIdSchema.shape)
 export const setChallengeActiveSchema = challengeIdSchema.extend({ active: z.boolean() })
 
 export type ChallengeInput = z.output<ReturnType<typeof challengeFormSchema>>
+
+// ───────────────────────── Espace enfant ─────────────────────────
+
+/** Jour local `YYYY-MM-DD` réellement existant (pas de 31 février). */
+export const daySchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((d) => {
+    const date = new Date(`${d}T00:00:00Z`)
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === d
+  })
+
+/** Onglet de l'écran enfant : aujourd'hui (par défaut) ou hier (rattrapage J-1). */
+export const childDayTabSchema = z.enum(['today', 'yesterday'])
+export type ChildDayTab = z.infer<typeof childDayTabSchema>
+
+export const childTodaySchema = z.object({ day: childDayTabSchema.optional() })
+
+export const declareChallengeSchema = z.object({ challengeId: z.uuid(), day: daySchema })
+
+export const IMPROV_TITLE_MAX = 40
+
+export const improvFields = {
+  title: z
+    .string()
+    .trim()
+    .min(1, { error: () => m.improv_error_title_required() })
+    .max(IMPROV_TITLE_MAX, { error: () => m.improv_error_title_long({ max: IMPROV_TITLE_MAX }) }),
+  emoji: challengeFields.emoji,
+}
+
+export const declareImprovisedSchema = z.object({ ...improvFields, day: daySchema })

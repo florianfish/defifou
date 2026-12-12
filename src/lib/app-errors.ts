@@ -17,6 +17,10 @@ export const AppError = {
   deviceRequired: 'DEVICE_REQUIRED',
   challengeHasHistory: 'CHALLENGE_HAS_HISTORY',
   challengeDatePast: 'CHALLENGE_DATE_PAST',
+  declareDayClosed: 'DECLARE_DAY_CLOSED',
+  declareAlready: 'DECLARE_ALREADY',
+  declareNotDue: 'DECLARE_NOT_DUE',
+  declareUnavailable: 'DECLARE_UNAVAILABLE',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -56,6 +60,16 @@ export function errorMessage(error: unknown): string {
       return m.challenge_error_has_history()
     case AppError.challengeDatePast:
       return m.challenge_error_date_past()
+
+    // Espace enfant : messages écrits pour l'enfant.
+    case AppError.declareDayClosed:
+      return m.declare_error_day_closed()
+    case AppError.declareAlready:
+      return m.declare_error_already()
+    case AppError.declareNotDue:
+      return m.declare_error_not_due()
+    case AppError.declareUnavailable:
+      return m.declare_error_unavailable()
     default:
       return m.parent_error_generic()
   }
