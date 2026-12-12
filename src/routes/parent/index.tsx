@@ -1,8 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Illustration } from '#/components/illustration'
+import { childTint } from '#/components/parent/child-tint'
+import { PushPromptCard } from '#/components/parent/push-notifications'
+import { ValidationQueue } from '#/components/parent/validation-queue'
 import { Button } from '#/components/ui/button'
-import { childrenQuery, householdQuery } from '#/lib/queries'
+import { childrenQuery, householdQuery, pendingCompletionsQuery } from '#/lib/queries'
 import { m } from '#/paraglide/messages'
 
 export const Route = createFileRoute('/parent/')({
@@ -10,13 +13,11 @@ export const Route = createFileRoute('/parent/')({
     Promise.all([
       context.queryClient.ensureQueryData(householdQuery),
       context.queryClient.ensureQueryData(childrenQuery),
+      context.queryClient.ensureQueryData(pendingCompletionsQuery),
     ]),
   head: () => ({ meta: [{ title: `${m.parent_space()} · ${m.app_name()}` }] }),
   component: Dashboard,
 })
-
-/** Une couleur douce par enfant, pour les distinguer d'un coup d'œil. */
-const CHILD_TINTS = ['bg-soleil-soft', 'bg-lilas-soft', 'bg-ciel-soft', 'bg-corail-soft', 'bg-lagon-soft']
 
 function Dashboard() {
   const { data: household } = useSuspenseQuery(householdQuery)
@@ -26,7 +27,9 @@ function Dashboard() {
     <>
       <h1 className="text-4xl font-extrabold">{household.name}</h1>
 
-      {/* Phase 7 : les défis à valider s'afficheront ici, en tête de page. */}
+      <ValidationQueue />
+
+      <PushPromptCard />
 
       <section aria-labelledby="children-title" className="flex flex-col gap-3">
         <h2 id="children-title" className="text-2xl font-bold">
@@ -47,7 +50,7 @@ function Dashboard() {
                   className="toy-shadow flex items-center gap-4 rounded-2xl bg-nuage px-4 py-3 transition-transform active:translate-y-[3px] active:shadow-none"
                 >
                   <span
-                    className={`grid size-14 shrink-0 place-items-center rounded-full text-3xl ${CHILD_TINTS[i % CHILD_TINTS.length]}`}
+                    className={`grid size-14 shrink-0 place-items-center rounded-full text-3xl ${childTint(i)}`}
                     aria-hidden="true"
                   >
                     {c.avatar}
@@ -67,19 +70,6 @@ function Dashboard() {
         >
           <Link to="/parent/enfants/nouveau">＋ {m.child_add()}</Link>
         </Button>
-      </section>
-
-      <section
-        aria-labelledby="soon-title"
-        className="flex items-center gap-4 rounded-2xl bg-soleil-soft px-4 py-4"
-      >
-        <Illustration name="validate" className="w-20 shrink-0" />
-        <div>
-          <h2 id="soon-title" className="text-lg font-bold">
-            {m.parent_soon_title()}
-          </h2>
-          <p className="text-sm text-encre/75">{m.parent_soon_text()}</p>
-        </div>
       </section>
     </>
   )

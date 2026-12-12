@@ -178,3 +178,43 @@ export const updateChallengeSchema = challengeSchema(challengeIdSchema.shape)
 export const setChallengeActiveSchema = challengeIdSchema.extend({ active: z.boolean() })
 
 export type ChallengeInput = z.output<ReturnType<typeof challengeFormSchema>>
+
+// ───────────────────────── Validation et notifications (phase 7) ─────────────────────────
+
+export const completionIdSchema = z.object({ completionId: z.uuid() })
+
+export const VALIDATION_NOTE_MAX = 140
+
+/** Mot facultatif du parent : vide = pas de mot. */
+const parentNoteSchema = z
+  .string()
+  .trim()
+  .max(VALIDATION_NOTE_MAX)
+  .optional()
+  .transform((note) => (note ? note : null))
+
+export const validateCompletionSchema = completionIdSchema.extend({
+  /** Obligatoire pour un défi improvisé, ignorée sinon (celle du défi s'applique). */
+  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  note: parentNoteSchema,
+})
+
+export const refuseCompletionSchema = completionIdSchema.extend({ note: parentNoteSchema })
+
+/** Endpoint d'un service push : URL https (exigée par PushForge et par les navigateurs). */
+const pushEndpointField = z.url({ protocol: /^https$/ }).max(2048)
+
+/** Clés d'un abonnement : base64url. */
+const pushKeyField = z
+  .string()
+  .min(16)
+  .max(256)
+  .regex(/^[A-Za-z0-9_-]+=*$/)
+
+export const pushSubscriptionSchema = z.object({
+  endpoint: pushEndpointField,
+  p256dh: pushKeyField,
+  auth: pushKeyField,
+})
+
+export const pushEndpointSchema = z.object({ endpoint: pushEndpointField })

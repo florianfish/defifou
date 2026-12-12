@@ -6,6 +6,7 @@ import { CalibrationForm } from '#/components/calibration-form'
 import { FormError } from '#/components/form-field'
 import { HouseholdForm } from '#/components/household-form'
 import { InviteSection } from '#/components/invite-section'
+import { PushSettings } from '#/components/parent/push-notifications'
 import { Button } from '#/components/ui/button'
 import { errorMessage } from '#/lib/app-errors'
 import { householdQuery, invitationsQuery } from '#/lib/queries'
@@ -54,6 +55,10 @@ function SettingsPage() {
         ← {m.parent_back()}
       </Link>
       <h1 className="text-3xl font-bold tracking-tight">{m.settings_title()}</h1>
+
+      <Section id="settings-push" title={m.push_section_title()}>
+        <PushSettings />
+      </Section>
 
       <Section id="settings-household" title={m.settings_household_title()}>
         <HouseholdForm
