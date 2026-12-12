@@ -40,12 +40,13 @@ Le spike est dans `spike/` et déployé sur `https://defifou-spike.<compte>.work
 - vite-plugin-pwa est retiré, inutile pour une app en ligne.
 - Secrets Worker : `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `VAPID_PRIVATE_JWK`. La clé publique VAPID va dans `vars`.
 
-## Phase 1 — Fondations ✅ (sauf l'environnement prod)
+## Phase 1 — Fondations ✅
 
 - [x] Initialiser le dépôt git, la licence AGPL-3.0, un README minimal et un `CLAUDE.md` (conventions).
 - [x] Mettre en place l'outillage : pnpm, TypeScript strict, Biome, Vitest.
 - [x] Ajouter la CI GitHub Actions : lint, typecheck, tests, build, avec un déploiement automatique sur `main` (Wrangler).
-- [ ] Créer l'environnement `prod` (le `local` est prêt : D1 local, `.dev.vars`), avec les secrets VAPID et Better Auth.
+- [x] Créer les environnements `local` (D1 local, `.dev.vars`) et `prod` (`https://defifou.<compte>.workers.dev`, D1 `defifou`), avec les secrets VAPID, Better Auth et `SIGNUP_ALLOWED_EMAILS`.
+- [x] Fermer l'inscription par défaut : liste autorisée (secret `SIGNUP_ALLOWED_EMAILS`) ou invitation de co-parent en cours.
 - [x] Installer Tailwind v4 et shadcn/ui, et poser les tokens de design (couleurs vives mais sobres, grandes zones tactiles).
 - [x] Mettre en place le layout PWA : reprendre le manifest et `sw.js` du spike, les icônes, et un écran hors ligne qui indique « Connexion requise ».
 - [x] Ajouter la configuration i18n Paraglide, en français.

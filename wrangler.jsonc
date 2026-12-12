@@ -7,17 +7,17 @@
   "observability": { "enabled": true },
   "upload_source_maps": true,
   "vars": {
-    // Clé publique VAPID (non secrète). Secrets : BETTER_AUTH_SECRET, BETTER_AUTH_URL, VAPID_PRIVATE_JWK
-    "VAPID_PUBLIC_KEY": "BMiMbsjoNmvyx_5Xe97qagaRm3vnf-4tHzaPWGuh4Y6YX-BMi7Oz3RogrIF0g2TXaL3AwPDlcQ48a9F_pYN4SUc",
-    "VAPID_CONTACT": "https://github.com/defifou/defifou",
-    // Inscription fermée par défaut : e-mails autorisés séparés par des virgules (vide = personne, * = ouvert).
-    "SIGNUP_ALLOWED_EMAILS": ""
+    // Clé publique VAPID (non secrète). Secrets : BETTER_AUTH_SECRET, BETTER_AUTH_URL, VAPID_PRIVATE_JWK, SIGNUP_ALLOWED_EMAILS
+    "VAPID_PUBLIC_KEY": "BBv-979CWOrjHtBnwrBagsuiDFNOFk11dEwQdjYMwfMI60ooNSb_b5sUDe7zcFSadKPVvnhy91NfVbuburxSANc",
+    "VAPID_CONTACT": "https://github.com/yoanbernabeu/defifou"
+    // Secret SIGNUP_ALLOWED_EMAILS : e-mails autorisés à s'inscrire, séparés par des virgules
+    // (absent ou vide = personne, * = ouvert). En secret pour ne pas versionner d'adresses.
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "defifou",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d13d4a31-093f-4719-a739-d42bf6fd0c37",
       "migrations_dir": "drizzle"
     }
   ]

@@ -2,4 +2,5 @@
 BETTER_AUTH_SECRET=   # openssl rand -base64 32
 BETTER_AUTH_URL=http://localhost:3000
 VAPID_PRIVATE_JWK=    # npx @pushforge/builder vapid → clé privée (JWK)
+VAPID_PUBLIC_KEY=     # clé publique de la même paire (surcharge celle de wrangler.jsonc en local)
 SIGNUP_ALLOWED_EMAILS=parent@test.dev   # e-mails autorisés à s'inscrire (vide = personne, * = ouvert)

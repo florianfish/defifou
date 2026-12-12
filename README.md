@@ -58,6 +58,7 @@ npx @pushforge/builder vapid                # clé publique → wrangler.jsonc (
 pnpm exec wrangler secret put BETTER_AUTH_SECRET   # openssl rand -base64 32
 pnpm exec wrangler secret put BETTER_AUTH_URL      # https://defifou.<compte>.workers.dev
 pnpm exec wrangler secret put VAPID_PRIVATE_JWK    # clé privée (JWK)
+pnpm exec wrangler secret put SIGNUP_ALLOWED_EMAILS  # vous@exemple.fr (inscription fermée par défaut)
 pnpm db:migrate:remote
 pnpm run deploy
 ```

@@ -1,8 +1,8 @@
 // Service worker Défi Fou.
 // L'app fonctionne en ligne : pas de cache applicatif, seulement une page « hors ligne »
 // et la gestion des notifications push (parents).
-const OFFLINE_CACHE = 'defifou-offline-v1'
-const OFFLINE_URL = '/offline.html'
+const OFFLINE_CACHE = 'defifou-offline-v2'
+const OFFLINE_URL = '/offline' // servi depuis public/offline.html (sans redirection)
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(OFFLINE_CACHE).then((c) => c.addAll([OFFLINE_URL, '/icon-192.png'])))
