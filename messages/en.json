@@ -467,5 +467,9 @@
   "timer_remaining_label": "Time left: {time}",
   "timer_done_title": "Time's up!",
   "timer_done_text": "Did you finish your challenge?",
-  "timer_done_later": "Not yet"
+  "timer_done_later": "Not yet",
+  "today_stat_streak_one": "day in a row",
+  "today_stat_streak_many": "days in a row",
+  "today_stat_streak_start": "your streak starts with the next challenge",
+  "today_stat_screen": "screen minutes earned today"
 }

@@ -1,11 +1,4 @@
-import {
-  CircleGauge,
-  RankBadge,
-  RankProgress,
-  rankName,
-  ScreenTimeChip,
-  StreakChip,
-} from '#/components/progress'
+import { CircleGauge, RankBadge, RankProgress, rankName } from '#/components/progress'
 import type { ChildToday } from '#/lib/today-queries'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
@@ -43,9 +36,7 @@ export function ProgressPanel({
               className="shrink-0 max-sm:[&_img]:size-12"
             />
             <div className="min-w-0">
-              <p className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
-                {m.today_rank_label()}
-              </p>
+              <p className="text-sm font-semibold text-muted-foreground">{m.today_rank_label()}</p>
               <p className="font-display text-xl leading-tight font-extrabold md:text-2xl">
                 {rankName(progress.rank.key)}
               </p>
@@ -58,16 +49,54 @@ export function ProgressPanel({
           />
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2 lg:justify-center">
-        <StreakChip
-          streak={progress.streak}
-          className={progress.streak > 0 ? 'bg-corail-soft text-encre' : undefined}
+      <dl className="mt-5 grid grid-cols-2 border-t-2 border-encre/8 pt-4 text-center">
+        <Stat
+          icon="🔥"
+          value={progress.streak}
+          label={
+            progress.streak === 0
+              ? m.today_stat_streak_start()
+              : progress.streak === 1
+                ? m.today_stat_streak_one()
+                : m.today_stat_streak_many()
+          }
+          tone="text-corail"
         />
-        <ScreenTimeChip
-          minutes={progress.screenMinutesToday}
-          className={progress.screenMinutesToday > 0 ? 'bg-soleil-soft text-encre' : undefined}
+        <Stat
+          icon="📺"
+          value={progress.screenMinutesToday}
+          label={m.today_stat_screen()}
+          tone="text-lagon-deep"
+          className="border-l-2 border-encre/8"
         />
-      </div>
+      </dl>
     </section>
+  )
+}
+
+/** Un chiffre clé de la journée : grand nombre, petite légende. */
+function Stat({
+  icon,
+  value,
+  label,
+  tone,
+  className,
+}: {
+  icon: string
+  value: number
+  label: string
+  tone: string
+  className?: string
+}) {
+  return (
+    <div className={cn('flex flex-col-reverse items-center gap-0.5 px-2', className)}>
+      <dt className="text-sm leading-tight text-muted-foreground">{label}</dt>
+      <dd className={cn('flex items-center gap-1.5 font-display text-3xl font-extrabold', tone)}>
+        <span aria-hidden="true" className="text-2xl">
+          {icon}
+        </span>
+        {value}
+      </dd>
+    </div>
   )
 }

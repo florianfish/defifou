@@ -12,12 +12,7 @@ function Chip({
   children: React.ReactNode
 }) {
   return (
-    <p
-      className={cn(
-        'inline-flex min-h-10 items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground',
-        className,
-      )}
-    >
+    <p className={cn('inline-flex items-center gap-2 font-semibold text-encre', className)}>
       <span aria-hidden="true" className="text-base">
         {icon}
       </span>
@@ -30,7 +25,7 @@ function Chip({
 export function StreakChip({ streak, className }: { streak: number; className?: string }) {
   if (streak <= 0) {
     return (
-      <Chip icon="⭐" className={cn('bg-muted text-muted-foreground', className)}>
+      <Chip icon="⭐" className={cn('text-muted-foreground', className)}>
         {m.progress_streak_none()}
       </Chip>
     )
@@ -46,7 +41,7 @@ export function StreakChip({ streak, className }: { streak: number; className?: 
 export function ScreenTimeChip({ minutes, className }: { minutes: number; className?: string }) {
   if (minutes <= 0) {
     return (
-      <Chip icon="📺" className={cn('bg-muted text-muted-foreground', className)}>
+      <Chip icon="📺" className={cn('text-muted-foreground', className)}>
         {m.progress_screen_time_none()}
       </Chip>
     )

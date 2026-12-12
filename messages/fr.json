@@ -467,5 +467,9 @@
   "timer_remaining_label": "Temps restant : {time}",
   "timer_done_title": "Temps écoulé !",
   "timer_done_text": "Tu as réussi ton défi ?",
-  "timer_done_later": "Pas encore"
+  "timer_done_later": "Pas encore",
+  "today_stat_streak_one": "jour de suite",
+  "today_stat_streak_many": "jours de suite",
+  "today_stat_streak_start": "ta série démarre au prochain défi",
+  "today_stat_screen": "min d'écran gagnées aujourd'hui"
 }
