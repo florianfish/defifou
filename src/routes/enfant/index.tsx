@@ -4,13 +4,16 @@ import { useEffect, useState } from 'react'
 import { BrandBand } from '#/components/brand-band'
 import { ChallengeCard, ImprovisedCard } from '#/components/child/challenge-card'
 import { childErrorMessage, isDeviceRequired } from '#/components/child/child-errors'
+import { GiftCards } from '#/components/child/gift-cards'
 import { ImprovisedDialog } from '#/components/child/improvised-dialog'
 import { NotMyDevice } from '#/components/child/not-my-device'
 import { ProgressPanel } from '#/components/child/progress-panel'
+import { ScreenTimeControls } from '#/components/child/screen-time'
 import { Illustration } from '#/components/illustration'
 import { Button } from '#/components/ui/button'
 import { deviceSessionQuery } from '#/lib/queries'
 import type { ChildDayTab } from '#/lib/schemas'
+import { screenTimeQuery } from '#/lib/screen-queries'
 import { type ChildToday, childTodayKey, childTodayQuery } from '#/lib/today-queries'
 import { cn } from '#/lib/utils'
 import { m } from '#/paraglide/messages'
@@ -178,6 +181,7 @@ function ChildTodayScreen() {
   const { child } = Route.useRouteContext()
   const { tab } = Route.useLoaderDeps()
   const { data, error, refetch, isRefetching } = useQuery(childTodayQuery(tab))
+  const screen = useQuery(screenTimeQuery)
   const queryClient = useQueryClient()
   const router = useRouter()
 
@@ -204,13 +208,18 @@ function ChildTodayScreen() {
             </span>
             <h1 className="text-3xl font-extrabold md:text-4xl">{m.device_greeting({ name: child.name })}</h1>
           </div>
-          {data && <ProgressPanel progress={data.progress} />}
+          {data && (
+            <ProgressPanel progress={data.progress} screenBalance={screen.data?.balance}>
+              {screen.data && <ScreenTimeControls screen={screen.data} fetchedAt={screen.dataUpdatedAt} />}
+            </ProgressPanel>
+          )}
           <Illustration name="wave" className="mx-auto mt-auto hidden w-44 lg:block xl:w-52" />
         </div>
       </BrandBand>
 
       <div className="sheet px-4 pt-6 pb-8 sm:px-6 md:px-8 lg:mt-0 lg:rounded-none lg:px-10 lg:pt-10">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 lg:max-w-6xl">
+          {data && data.gifts.length > 0 && <GiftCards gifts={data.gifts} />}
           <DayTabs tab={tab} />
           {data ? (
             <DayContent key={data.day} data={data} />

@@ -1,15 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { Illustration } from '#/components/illustration'
+import { CircleBonusSection } from '#/components/parent/circle-bonus'
 import { MilestoneRewards } from '#/components/parent/milestone-rewards'
-import {
-  CircleGauge,
-  ProgressSparkline,
-  RankBadge,
-  RankProgress,
-  ScreenTimeChip,
-  StreakChip,
-} from '#/components/progress'
+import { ScreenTodayLine } from '#/components/parent/screen-today'
+import { CircleGauge, ProgressSparkline, RankBadge, RankProgress, StreakChip } from '#/components/progress'
 import { Button } from '#/components/ui/button'
 import { Card } from '#/components/ui/card'
 import { AppError } from '#/lib/app-errors'
@@ -58,7 +53,8 @@ function ProgressPage() {
   const { childId } = Route.useParams()
   const { data: child } = useSuspenseQuery(childQuery(childId))
   const { data: progress } = useSuspenseQuery(childProgressQuery(childId))
-  const isEmpty = progress.validatedCount === 0
+  // Vide : ni défi validé ni coup de pouce (un coup de pouce seul suffit à afficher la progression).
+  const isEmpty = progress.validatedCount === 0 && progress.maxReached === 0
 
   return (
     <>
@@ -94,8 +90,8 @@ function ProgressPage() {
             />
             <div className="flex flex-wrap gap-2">
               <StreakChip streak={progress.streak} />
-              <ScreenTimeChip minutes={progress.screenMinutesToday} />
             </div>
+            <ScreenTodayLine screen={progress.screen} />
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span>{m.progress_record({ max: progress.maxReached })}</span>
               {progress.floor > 0 && <span>{m.progress_floor({ floor: progress.floor })}</span>}
@@ -117,6 +113,16 @@ function ProgressPage() {
           </section>
         </>
       )}
+
+      <CircleBonusSection
+        childId={childId}
+        childName={child.name}
+        level={progress.level}
+        points={progress.points}
+        pointsPerCircle={progress.pointsPerCircle}
+        today={progress.today}
+        bonuses={progress.bonuses}
+      />
 
       <MilestoneRewards childId={childId} childName={child.name} rewards={progress.rewards} />
     </>
