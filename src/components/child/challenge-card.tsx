@@ -22,20 +22,29 @@ const CARD_TONE: Record<Status, string> = {
   validated: 'bg-lagon-soft',
 }
 
-function StatusPill({ status }: { status: Exclude<Status, 'todo'> }) {
+/** Statut de la carte : une ligne d'information (icône ronde + texte), pas un bouton. */
+function StatusLine({ status }: { status: Exclude<Status, 'todo'> }) {
   const content = {
-    pending: { icon: '⏳', text: m.today_status_pending(), className: 'bg-nuage text-encre' },
-    validated: { icon: '✅', text: m.today_status_validated(), className: 'bg-nuage text-lagon-deep' },
-    refused: { icon: '🔁', text: m.today_status_refused(), className: 'bg-ciel-soft text-encre' },
+    pending: { icon: '⏳', text: m.today_status_pending(), dot: 'bg-soleil', text_: 'text-encre/80' },
+    validated: {
+      icon: '✓',
+      text: m.today_status_validated(),
+      dot: 'bg-lagon text-nuage',
+      text_: 'text-lagon-deep',
+    },
+    refused: { icon: '↻', text: m.today_status_refused(), dot: 'bg-ciel text-nuage', text_: 'text-encre' },
   }[status]
   return (
-    <p
-      className={cn(
-        'inline-flex min-h-10 w-fit items-center gap-2 rounded-2xl px-4 py-2 font-display font-bold',
-        content.className,
-      )}
-    >
-      <span aria-hidden="true">{content.icon}</span>
+    <p className={cn('flex items-center gap-2.5 font-display text-lg font-bold', content.text_)}>
+      <span
+        className={cn(
+          'grid size-8 shrink-0 place-items-center rounded-full text-base leading-none',
+          content.dot,
+        )}
+        aria-hidden="true"
+      >
+        {content.icon}
+      </span>
       {content.text}
     </p>
   )
@@ -157,7 +166,7 @@ export function ChallengeCard({
         ) : undefined
       }
     >
-      {item.status !== 'todo' && <StatusPill status={item.status} />}
+      {item.status !== 'todo' && <StatusLine status={item.status} />}
       {item.parentNote && <ParentNote note={item.parentNote} />}
 
       {declare.isError && (
@@ -225,7 +234,7 @@ export function ImprovisedCard({ item }: { item: ChildTodayImprovised }) {
         </span>
       }
     >
-      <StatusPill status={item.status} />
+      <StatusLine status={item.status} />
       {item.parentNote && <ParentNote note={item.parentNote} />}
     </CardShell>
   )
