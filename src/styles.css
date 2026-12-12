@@ -1,59 +1,72 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
 
 /*
- * Design tokens Défi Fou — fun et coloré, mais sobre (TDAH : éviter la surstimulation).
- * Noms compatibles shadcn/ui (background, primary, …) + couleurs métier (circle, celebrate).
+ * Design Défi Fou — « le cercle est la marque ».
+ * Palette tirée de la mascotte : Lagon (corps), Soleil (antenne), Corail (baskets), Encre (contours).
+ * Une seule identité lumineuse (pas de mode sombre en v1) : l'app doit donner envie, pas éteindre.
+ * Audace concentrée sur le bandeau à anneaux ; le reste reste calme (TDAH : pas de surstimulation).
  */
 :root {
-  --radius: 1rem;
+  color-scheme: light;
+  --radius: 1.25rem;
 
-  --background: oklch(0.985 0.01 85); /* crème doux */
-  --foreground: oklch(0.25 0.03 250); /* encre bleu nuit */
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.5 0.03 250);
-  --border: oklch(0.9 0.015 85);
-  --input: var(--border);
-  --ring: oklch(0.6 0.12 185);
+  /* Palette de marque */
+  --lagon: #0d9488;
+  --lagon-deep: #0b766d;
+  --lagon-soft: #ccf1eb;
+  --soleil: #ffc53d;
+  --soleil-soft: #fff1c7;
+  --corail: #ff6b57;
+  --corail-soft: #ffe0db;
+  --lilas: #8b6cf6;
+  --lilas-soft: #e9e2ff;
+  --ciel: #3aa0ff;
+  --ciel-soft: #dcefff;
+  --encre: #1b2a4a;
+  --nuage: #ffffff;
+  --brume: #f1f7f6; /* fond d'app : blanc légèrement lagon, jamais gris */
 
-  --primary: oklch(0.58 0.11 185); /* teal */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.93 0.04 185);
-  --secondary-foreground: oklch(0.32 0.07 195);
-  --accent: oklch(0.82 0.15 80); /* ambre — les cercles */
-  --accent-foreground: oklch(0.3 0.06 60);
-  --destructive: oklch(0.6 0.2 25);
-  --destructive-foreground: oklch(0.99 0 0);
+  /* Rôles (noms compatibles shadcn/ui) */
+  --background: var(--brume);
+  --foreground: var(--encre);
+  --card: var(--nuage);
+  --card-foreground: var(--encre);
+  --muted: #e6efee;
+  --muted-foreground: #52607a;
+  --border: #d5e3e1;
+  --input: #c3d4d2;
+  --ring: var(--soleil);
 
-  --circle: oklch(0.82 0.15 80);
-  --celebrate: oklch(0.7 0.18 20); /* corail, réservé aux réussites */
-  --success: oklch(0.65 0.15 150);
+  --primary: var(--lagon);
+  --primary-foreground: var(--nuage);
+  --secondary: var(--lagon-soft);
+  --secondary-foreground: var(--lagon-deep);
+  --accent: var(--soleil);
+  --accent-foreground: var(--encre);
+  --destructive: #e5484d;
+  --destructive-foreground: var(--nuage);
 
-  /* QR code : toujours sombre sur clair (même en mode sombre), pour l'appareil photo. */
-  --qr: oklch(1 0 0);
-  --qr-foreground: oklch(0.2 0.02 250);
-}
+  --circle: var(--soleil);
+  --celebrate: var(--corail);
+  --success: #1fa971;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.2 0.02 250);
-    --foreground: oklch(0.95 0.01 85);
-    --card: oklch(0.25 0.025 250);
-    --muted: oklch(0.28 0.02 250);
-    --muted-foreground: oklch(0.72 0.02 250);
-    --border: oklch(0.33 0.02 250);
-    --secondary: oklch(0.32 0.05 195);
-    --secondary-foreground: oklch(0.93 0.04 185);
-  }
+  /* QR code : toujours sombre sur blanc, pour l'appareil photo. */
+  --qr: var(--nuage);
+  --qr-foreground: var(--encre);
 }
 
 @theme inline {
-  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 3px);
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-rounded, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -75,13 +88,28 @@
   --color-circle: var(--circle);
   --color-celebrate: var(--celebrate);
   --color-success: var(--success);
+
+  --color-lagon: var(--lagon);
+  --color-lagon-deep: var(--lagon-deep);
+  --color-lagon-soft: var(--lagon-soft);
+  --color-soleil: var(--soleil);
+  --color-soleil-soft: var(--soleil-soft);
+  --color-corail: var(--corail);
+  --color-corail-soft: var(--corail-soft);
+  --color-lilas: var(--lilas);
+  --color-lilas-soft: var(--lilas-soft);
+  --color-ciel: var(--ciel);
+  --color-ciel-soft: var(--ciel-soft);
+  --color-encre: var(--encre);
+  --color-nuage: var(--nuage);
+  --color-brume: var(--brume);
   --color-qr: var(--qr);
   --color-qr-foreground: var(--qr-foreground);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     -webkit-tap-highlight-color: transparent;
@@ -89,8 +117,49 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     min-height: 100dvh;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
       env(safe-area-inset-left);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--soleil);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Anneaux concentriques : le motif de la marque (cible de la mascotte). */
+  .rings {
+    background-image: repeating-radial-gradient(
+      circle at var(--rings-x, 88%) var(--rings-y, 20%),
+      transparent 0 26px,
+      rgb(255 255 255 / 0.13) 26px 44px
+    );
+  }
+
+  /* Bandeau coloré en tête d'écran ; la « feuille » de contenu remonte dessus. */
+  .band {
+    @apply rings relative isolate overflow-hidden text-nuage;
+    background-color: var(--band, var(--lagon));
+  }
+
+  .sheet {
+    @apply relative rounded-t-[2rem] bg-background;
+    margin-top: -1.75rem;
+  }
+
+  /* Ombre pleine « jouet » : pas de flou, décalée vers le bas. */
+  .toy-shadow {
+    box-shadow: 0 4px 0 0 var(--toy-shadow, rgb(27 42 74 / 0.18));
   }
 }
 

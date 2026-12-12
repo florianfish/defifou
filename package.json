@@ -25,6 +25,8 @@
     "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@pushforge/builder": "^2.0.5",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-form": "^1.33.6",
