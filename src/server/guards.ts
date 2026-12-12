@@ -2,13 +2,19 @@
  * Guards d'autorisation : **chaque** server function de données passe par l'un d'eux.
  * Le foyer est toujours déduit de la session, jamais fourni par le client : un foyer
  * ne peut ni lire ni écrire les données d'un autre.
+ * De même, l'enfant d'un appareil est déduit de son cookie, jamais fourni par le client.
  */
-import { getRequestHeaders } from '@tanstack/react-start/server'
-import { and, eq } from 'drizzle-orm'
+import { getCookie, getRequestHeaders } from '@tanstack/react-start/server'
+import { and, eq, isNull } from 'drizzle-orm'
+import { shouldTouchLastSeen } from '#/core/pairing'
 import { getDb } from '#/db'
-import { child, householdMember } from '#/db/schema'
+import { child, childDevice, householdMember } from '#/db/schema'
 import { AppError } from '#/lib/app-errors'
 import { getAuth } from '#/lib/auth'
+import { hashToken } from '#/lib/tokens'
+
+/** Cookie de session d'appareil enfant (séparée de Better Auth : l'enfant n'a pas de compte). */
+export const DEVICE_COOKIE = 'df_device'
 
 export interface SessionUser {
   id: string
@@ -57,4 +63,61 @@ export async function requireChildOfHousehold(childId: string) {
     .get()
   if (!row) throw new Error(AppError.notFound)
   return row
+}
+
+export interface DeviceSession {
+  device: { id: string; label: string }
+  child: { id: string; name: string; avatar: string }
+  householdId: string
+}
+
+/**
+ * Appareil enfant de la requête (cookie `df_device`), ou `null` : cookie absent, jeton inconnu,
+ * appareil révoqué ou enfant archivé. Met à jour `lastSeenAt` au plus une fois par heure.
+ */
+export async function findDevice(): Promise<DeviceSession | null> {
+  const token = getCookie(DEVICE_COOKIE)
+  if (!token) return null
+  const db = getDb()
+  const row = await db
+    .select({
+      deviceId: childDevice.id,
+      label: childDevice.label,
+      lastSeenAt: childDevice.lastSeenAt,
+      childId: child.id,
+      name: child.name,
+      avatar: child.avatar,
+      householdId: child.householdId,
+    })
+    .from(childDevice)
+    .innerJoin(child, eq(child.id, childDevice.childId))
+    .where(
+      and(
+        eq(childDevice.tokenHash, await hashToken(token)),
+        isNull(childDevice.revokedAt),
+        isNull(child.archivedAt),
+      ),
+    )
+    .get()
+  if (!row) return null
+
+  const now = new Date()
+  if (shouldTouchLastSeen(row.lastSeenAt, now)) {
+    await db.update(childDevice).set({ lastSeenAt: now }).where(eq(childDevice.id, row.deviceId))
+  }
+  return {
+    device: { id: row.deviceId, label: row.label },
+    child: { id: row.childId, name: row.name, avatar: row.avatar },
+    householdId: row.householdId,
+  }
+}
+
+/**
+ * Appareil enfant valide, sinon `DEVICE_REQUIRED`. Les server functions côté enfant n'utilisent
+ * que `child.id` renvoyé ici : un appareil ne lit et n'écrit que les données de **son** enfant.
+ */
+export async function requireDevice(): Promise<DeviceSession> {
+  const session = await findDevice()
+  if (!session) throw new Error(AppError.deviceRequired)
+  return session
 }

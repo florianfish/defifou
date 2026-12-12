@@ -2,6 +2,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { tokenSchema } from '#/lib/schemas'
 import { getChild, listChildren } from '#/server/children'
+import { getDeviceSession, listDevices } from '#/server/devices'
 import { getHousehold, getViewer } from '#/server/household'
 import { getInvitation, listInvitations } from '#/server/invitations'
 
@@ -13,6 +14,16 @@ export const childrenQuery = queryOptions({ queryKey: ['children'], queryFn: () 
 
 export const childQuery = (childId: string) =>
   queryOptions({ queryKey: ['children', childId], queryFn: () => getChild({ data: { childId } }) })
+
+export const devicesQuery = (childId: string) =>
+  queryOptions({ queryKey: ['devices', childId], queryFn: () => listDevices({ data: { childId } }) })
+
+/** Session de l'appareil enfant (cookie `df_device`) : vérifiée à chaque navigation dans `/enfant`. */
+export const deviceSessionQuery = queryOptions({
+  queryKey: ['device-session'],
+  queryFn: () => getDeviceSession(),
+  staleTime: 0,
+})
 
 export const invitationsQuery = queryOptions({ queryKey: ['invitations'], queryFn: () => listInvitations() })
 
