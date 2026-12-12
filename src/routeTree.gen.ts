@@ -24,6 +24,7 @@ import { Route as ParentReglagesRouteImport } from './routes/parent/reglages'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ParentEnfantsChildIdRouteImport } from './routes/parent/enfants/$childId'
 import { Route as ParentEnfantsNouveauRouteImport } from './routes/parent/enfants/nouveau'
+import { Route as ParentEnfantsChildIdProgressionRouteImport } from './routes/parent/enfants/$childId_.progression'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,12 @@ const ParentEnfantsNouveauRoute = ParentEnfantsNouveauRouteImport.update({
   path: '/enfants/nouveau',
   getParentRoute: () => ParentRouteRoute,
 } as any)
+const ParentEnfantsChildIdProgressionRoute =
+  ParentEnfantsChildIdProgressionRouteImport.update({
+    id: '/enfants/$childId_/progression',
+    path: '/enfants/$childId/progression',
+    getParentRoute: () => ParentRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
+  '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -132,6 +140,7 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
+  '/parent/enfants/$childId/progression': typeof ParentEnfantsChildIdProgressionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -150,6 +159,7 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/parent/enfants/$childId': typeof ParentEnfantsChildIdRoute
   '/parent/enfants/nouveau': typeof ParentEnfantsNouveauRoute
+  '/parent/enfants/$childId_/progression': typeof ParentEnfantsChildIdProgressionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
+    | '/parent/enfants/$childId/progression'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
+    | '/parent/enfants/$childId/progression'
   id:
     | '__root__'
     | '/'
@@ -201,6 +213,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/parent/enfants/$childId'
     | '/parent/enfants/nouveau'
+    | '/parent/enfants/$childId_/progression'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -322,6 +335,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentEnfantsNouveauRouteImport
       parentRoute: typeof ParentRouteRoute
     }
+    '/parent/enfants/$childId_/progression': {
+      id: '/parent/enfants/$childId_/progression'
+      path: '/enfants/$childId/progression'
+      fullPath: '/parent/enfants/$childId/progression'
+      preLoaderRoute: typeof ParentEnfantsChildIdProgressionRouteImport
+      parentRoute: typeof ParentRouteRoute
+    }
   }
 }
 
@@ -343,6 +363,7 @@ interface ParentRouteRouteChildren {
   ParentIndexRoute: typeof ParentIndexRoute
   ParentEnfantsChildIdRoute: typeof ParentEnfantsChildIdRoute
   ParentEnfantsNouveauRoute: typeof ParentEnfantsNouveauRoute
+  ParentEnfantsChildIdProgressionRoute: typeof ParentEnfantsChildIdProgressionRoute
 }
 
 const ParentRouteRouteChildren: ParentRouteRouteChildren = {
@@ -351,6 +372,7 @@ const ParentRouteRouteChildren: ParentRouteRouteChildren = {
   ParentIndexRoute: ParentIndexRoute,
   ParentEnfantsChildIdRoute: ParentEnfantsChildIdRoute,
   ParentEnfantsNouveauRoute: ParentEnfantsNouveauRoute,
+  ParentEnfantsChildIdProgressionRoute: ParentEnfantsChildIdProgressionRoute,
 }
 
 const ParentRouteRouteWithChildren = ParentRouteRoute._addFileChildren(

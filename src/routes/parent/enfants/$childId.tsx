@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ChildForm } from '#/components/child-form'
 import { FormError } from '#/components/form-field'
 import { ChildDevices } from '#/components/parent/child-devices'
+import { ChildProgressSummary } from '#/components/parent/child-progress-summary'
 import { Button } from '#/components/ui/button'
 import { AppError, errorMessage } from '#/lib/app-errors'
 import type { ChildAvatar } from '#/lib/avatars'
@@ -61,6 +62,7 @@ function EditChildPage() {
         <span aria-hidden="true">{child.avatar}</span>
         {child.name}
       </h1>
+      <ChildProgressSummary childId={childId} />
       <ChildForm
         initial={{ name: child.name, avatar: child.avatar as ChildAvatar }}
         submitLabel={m.child_save_submit()}
