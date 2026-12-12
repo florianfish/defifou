@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'drizzle-kit'
 
@@ -6,8 +6,12 @@ import { defineConfig } from 'drizzle-kit'
 function localD1File() {
   const dir = '.wrangler/state/v3/d1/miniflare-D1DatabaseObject'
   try {
-    const file = readdirSync(dir).find((f) => f.endsWith('.sqlite') && f !== 'metadata.sqlite')
-    return file ? join(dir, file) : undefined
+    // Le plus récent : changer database_id dans wrangler.jsonc crée un nouveau fichier.
+    const files = readdirSync(dir)
+      .filter((f) => f.endsWith('.sqlite') && f !== 'metadata.sqlite')
+      .map((f) => join(dir, f))
+      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
+    return files[0]
   } catch {
     return undefined
   }

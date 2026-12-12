@@ -6,6 +6,7 @@ import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { and, eq, gt, isNull } from 'drizzle-orm'
 import { getDb } from '#/db'
 import * as schema from '#/db/schema'
+import { extraTrustedOrigins } from '#/lib/origins'
 import { isEmailAllowed, parseAllowlist } from '#/lib/signup-policy'
 
 let instance: ReturnType<typeof createAuth> | undefined
@@ -31,6 +32,7 @@ function createAuth() {
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+    trustedOrigins: (request) => extraTrustedOrigins(env.BETTER_AUTH_URL, request?.headers.get('origin')),
     database: drizzleAdapter(getDb(), { provider: 'sqlite', schema }),
     emailAndPassword: { enabled: true, minPasswordLength: 10 },
     databaseHooks: {
@@ -41,7 +43,10 @@ function createAuth() {
             if (isEmailAllowed(user.email, allowlist) || (await hasPendingInvitation(user.email))) {
               return { data: user }
             }
-            throw new APIError('FORBIDDEN', { message: 'Inscription sur invitation uniquement.' })
+            throw new APIError('FORBIDDEN', {
+              code: 'SIGNUP_CLOSED',
+              message: 'Inscription sur invitation uniquement.',
+            })
           },
         },
       },

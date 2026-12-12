@@ -11,7 +11,7 @@ type AuthError = { status?: number; code?: string } | null | undefined
 
 function signUpErrorMessage(error: AuthError): string {
   // Le hook `user.create.before` de `auth.ts` renvoie 403 hors liste autorisée et hors invitation.
-  if (error?.status === 403) return m.auth_signup_closed()
+  if (error?.code === 'SIGNUP_CLOSED') return m.auth_signup_closed()
   if (error?.code === 'USER_ALREADY_EXISTS' || error?.code === 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL')
     return m.auth_error_email_taken()
   if (error?.status === 429) return m.auth_error_rate_limited()
