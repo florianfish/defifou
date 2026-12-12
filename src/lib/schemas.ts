@@ -3,6 +3,7 @@
  * Aucun import serveur ici : ce fichier part aussi dans le bundle client.
  */
 import { z } from 'zod'
+import { BONUS_CIRCLES_MAX, BONUS_CIRCLES_MIN, BONUS_REASON_MAX } from '#/core/circle-bonus'
 import { isPairingCode, normalizePairingCode } from '#/core/pairing'
 import {
   RECURRENCES,
@@ -250,3 +251,25 @@ export const improvFields = {
 }
 
 export const declareImprovisedSchema = z.object({ ...improvFields, day: daySchema })
+
+// ───────────────────────── Temps d'écran et coups de pouce ─────────────────────────
+
+/** Durée d'une session de temps d'écran (minutes) ; le solde est vérifié par le serveur. */
+export const startScreenSessionSchema = z.object({ minutes: z.number().int().min(1).max(1440) })
+
+export const addCircleBonusSchema = childIdSchema.extend({
+  circles: z
+    .number({ error: () => m.bonus_error_circles({ max: BONUS_CIRCLES_MAX }) })
+    .int({ error: () => m.bonus_error_circles({ max: BONUS_CIRCLES_MAX }) })
+    .min(BONUS_CIRCLES_MIN, { error: () => m.bonus_error_circles({ max: BONUS_CIRCLES_MAX }) })
+    .max(BONUS_CIRCLES_MAX, { error: () => m.bonus_error_circles({ max: BONUS_CIRCLES_MAX }) }),
+  /** Motif facultatif : vide = pas de motif. */
+  reason: z
+    .string()
+    .trim()
+    .max(BONUS_REASON_MAX, { error: () => m.bonus_error_reason_long({ max: BONUS_REASON_MAX }) })
+    .optional()
+    .transform((reason) => (reason ? reason : null)),
+})
+
+export const circleBonusIdSchema = childIdSchema.extend({ bonusId: z.uuid() })

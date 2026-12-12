@@ -6,6 +6,7 @@
  */
 import { createServerFn } from '@tanstack/react-start'
 import { and, asc, eq, gte, lte, sql } from 'drizzle-orm'
+import { bonusCircles, recentGifts } from '#/core/circle-bonus'
 import { addDays, localDay, weekStart } from '#/core/days'
 import { declareRefusal } from '#/core/declare'
 import { summarizeProgress } from '#/core/progress-input'
@@ -15,6 +16,7 @@ import { challenge, completion, household, milestoneReward } from '#/db/schema'
 import { AppError } from '#/lib/app-errors'
 import { childTodaySchema, declareChallengeSchema, declareImprovisedSchema } from '#/lib/schemas'
 import { requireDevice } from '#/server/guards'
+import { loadBonuses } from '#/server/progress-data'
 import { notifyParentsOfDeclaration, runInBackground } from '#/server/push'
 
 async function loadHousehold(householdId: string) {
@@ -91,7 +93,7 @@ export const getChildToday = createServerFn({ method: 'GET' })
     const day = tab === 'yesterday' ? yesterday : today
     const db = getDb()
 
-    const [challenges, completions, validated, rewards] = await Promise.all([
+    const [challenges, completions, validated, rewards, bonuses] = await Promise.all([
       db
         .select(scheduleColumns)
         .from(challenge)
@@ -114,6 +116,7 @@ export const getChildToday = createServerFn({ method: 'GET' })
         .from(milestoneReward)
         .where(eq(milestoneReward.childId, kid.id))
         .all(),
+      loadBonuses(kid.id),
     ])
 
     const ofDay = completions.filter((c) => c.day === day)
@@ -149,7 +152,16 @@ export const getChildToday = createServerFn({ method: 'GET' })
       completions: validated,
       rewards,
       today,
+      bonuses,
     })
+
+    // Coups de pouce d'aujourd'hui et d'hier, à montrer à l'enfant.
+    const gifts = recentGifts(bonuses, today).map((b) => ({
+      id: b.id,
+      circles: bonusCircles(b.points, summary.pointsPerCircle),
+      reason: b.reason,
+      parentName: b.parentName,
+    }))
 
     return {
       child: { name: kid.name, avatar: kid.avatar },
@@ -159,6 +171,7 @@ export const getChildToday = createServerFn({ method: 'GET' })
       yesterday,
       challenges: items,
       improvised,
+      gifts,
       progress: {
         level: summary.level,
         circleProgress: summary.circleProgress,

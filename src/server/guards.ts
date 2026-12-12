@@ -53,16 +53,24 @@ export async function requireParent(): Promise<{ user: SessionUser; householdId:
   return { user, householdId }
 }
 
-/** L'enfant, s'il appartient au foyer du parent connecté (archivé ou non). Sinon : `NOT_FOUND`. */
-export async function requireChildOfHousehold(childId: string) {
-  const { householdId } = await requireParent()
+/**
+ * Le parent connecté et l'enfant, si celui-ci appartient à son foyer (archivé ou non).
+ * Sinon : `NOT_FOUND`. Utile quand la fonction doit aussi savoir **qui** agit.
+ */
+export async function requireParentOfChild(childId: string) {
+  const { user, householdId } = await requireParent()
   const row = await getDb()
     .select()
     .from(child)
     .where(and(eq(child.id, childId), eq(child.householdId, householdId)))
     .get()
   if (!row) throw new Error(AppError.notFound)
-  return row
+  return { user, child: row }
+}
+
+/** L'enfant, s'il appartient au foyer du parent connecté (archivé ou non). Sinon : `NOT_FOUND`. */
+export async function requireChildOfHousehold(childId: string) {
+  return (await requireParentOfChild(childId)).child
 }
 
 export interface DeviceSession {
