@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "Défi Fou",
+  "home_tagline": "Small daily challenges to climb from circle to circle, all the way to 1000!",
+  "home_parent": "I'm a parent",
+  "home_child": "I'm a kid",
+  "parent_space": "Parent space",
+  "child_space": "My Crazy Challenges",
+  "coming_soon": "Coming soon (plan phase {phase}).",
+  "back_home": "Back to home"
+}

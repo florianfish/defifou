@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Défi Fou — hors ligne</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; text-align: center;
+        font-family: ui-rounded, system-ui, sans-serif; background: #fbf8f1; color: #1f2a44; padding: 24px; }
+      img { width: 96px; height: 96px; border-radius: 24px; }
+      button { margin-top: 24px; font: inherit; font-weight: 700; font-size: 18px; padding: 14px 28px;
+        border: 0; border-radius: 16px; background: #0d9488; color: white; }
+      @media (prefers-color-scheme: dark) { body { background: #1a2030; color: #f3efe6; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon-192.png" alt="" />
+      <h1>Connexion requise</h1>
+      <p>Défi Fou a besoin d'internet pour enregistrer tes défis.<br />Vérifie le Wi-Fi puis réessaie !</p>
+      <button type="button" onclick="location.reload()">Réessayer</button>
+    </main>
+  </body>
+</html>

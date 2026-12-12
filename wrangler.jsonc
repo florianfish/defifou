@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "defifou",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "vars": {
+    // Clé publique VAPID (non secrète). Secrets : BETTER_AUTH_SECRET, BETTER_AUTH_URL, VAPID_PRIVATE_JWK
+    "VAPID_PUBLIC_KEY": "BMiMbsjoNmvyx_5Xe97qagaRm3vnf-4tHzaPWGuh4Y6YX-BMi7Oz3RogrIF0g2TXaL3AwPDlcQ48a9F_pYN4SUc",
+    "VAPID_CONTACT": "https://github.com/defifou/defifou",
+    // Inscription fermée par défaut : e-mails autorisés séparés par des virgules (vide = personne, * = ouvert).
+    "SIGNUP_ALLOWED_EMAILS": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "defifou",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

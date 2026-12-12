@@ -1,0 +1,5 @@
+# Copier en .dev.vars pour le développement local (jamais commité).
+BETTER_AUTH_SECRET=   # openssl rand -base64 32
+BETTER_AUTH_URL=http://localhost:3000
+VAPID_PRIVATE_JWK=    # npx @pushforge/builder vapid → clé privée (JWK)
+SIGNUP_ALLOWED_EMAILS=parent@test.dev   # e-mails autorisés à s'inscrire (vide = personne, * = ouvert)

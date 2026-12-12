@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "Défi Fou",
+  "home_tagline": "Des petits défis chaque jour pour grimper de cercle en cercle, jusqu'au 1000e !",
+  "home_parent": "Je suis parent",
+  "home_child": "Je suis un enfant",
+  "parent_space": "Espace parent",
+  "child_space": "Mes Défis Fous",
+  "coming_soon": "Bientôt disponible (phase {phase} du plan).",
+  "back_home": "Retour à l'accueil"
+}
