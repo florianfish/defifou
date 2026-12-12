@@ -11,6 +11,8 @@ export const AppError = {
   inviteExpired: 'INVITE_EXPIRED',
   inviteAccepted: 'INVITE_ACCEPTED',
   inviteEmailMismatch: 'INVITE_EMAIL_MISMATCH',
+  challengeHasHistory: 'CHALLENGE_HAS_HISTORY',
+  challengeDatePast: 'CHALLENGE_DATE_PAST',
 } as const
 
 export type AppErrorCode = (typeof AppError)[keyof typeof AppError]
@@ -37,6 +39,10 @@ export function errorMessage(error: unknown): string {
       return m.invite_error_accepted()
     case AppError.inviteEmailMismatch:
       return m.invite_error_email_mismatch()
+    case AppError.challengeHasHistory:
+      return m.challenge_error_has_history()
+    case AppError.challengeDatePast:
+      return m.challenge_error_date_past()
     default:
       return m.parent_error_generic()
   }

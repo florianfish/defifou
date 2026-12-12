@@ -1,6 +1,7 @@
 /** `queryOptions` réutilisables (loaders de routes et composants). */
 import { queryOptions } from '@tanstack/react-query'
 import { tokenSchema } from '#/lib/schemas'
+import { listChallenges } from '#/server/challenges'
 import { getChild, listChildren } from '#/server/children'
 import { getHousehold, getViewer } from '#/server/household'
 import { getInvitation, listInvitations } from '#/server/invitations'
@@ -30,3 +31,9 @@ export const invitationQuery = (token: string) =>
 export function safeRedirect(path: string | undefined): string | undefined {
   return path?.startsWith('/') && !path.startsWith('//') ? path : undefined
 }
+
+export const challengesQuery = (childId: string) =>
+  queryOptions({
+    queryKey: ['children', childId, 'challenges'],
+    queryFn: () => listChallenges({ data: { childId } }),
+  })
