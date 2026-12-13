@@ -37,6 +37,9 @@ pnpm db:migrate:local            # crée la base D1 locale
 pnpm dev                         # http://localhost:3000
 ```
 
+En local, l'inscription est ouverte à `parent@test.dev` (voir `SIGNUP_ALLOWED_EMAILS` dans `.dev.vars`).
+Les notifications push sont facultatives : sans clés VAPID, l'app fonctionne, sans notifications.
+
 | Commande | Rôle |
 |---|---|
 | `pnpm dev` | Serveur de développement (Worker local, D1 local) |
@@ -49,22 +52,22 @@ pnpm dev                         # http://localhost:3000
 | `pnpm db:reset:local` | Remet la base locale à zéro |
 | `pnpm size` | Vérifie la taille du Worker (limite gratuite de 3 Mio), après `pnpm build` |
 
-## Déployer sur Cloudflare (gratuit)
+## Héberger votre instance (Cloudflare, gratuit)
+
+Défi Fou s'installe sur votre propre compte Cloudflare, dans l'offre gratuite : vos données restent chez vous.
+Le guide pas à pas, de la création de la base aux premiers pas dans l'app, est dans
+**[docs/auto-hebergement.md](./docs/auto-hebergement.md)**.
+
+En résumé :
 
 ```bash
-pnpm exec wrangler login
-pnpm exec wrangler d1 create defifou        # reporter le database_id dans wrangler.jsonc
-npx @pushforge/builder vapid                # clé publique → wrangler.jsonc (VAPID_PUBLIC_KEY)
-pnpm exec wrangler secret put BETTER_AUTH_SECRET   # openssl rand -base64 32
-pnpm exec wrangler secret put BETTER_AUTH_URL      # https://defifou.<compte>.workers.dev
-pnpm exec wrangler secret put VAPID_PRIVATE_JWK    # clé privée (JWK)
-pnpm exec wrangler secret put SIGNUP_ALLOWED_EMAILS  # vous@exemple.fr (inscription fermée par défaut)
+pnpm install && pnpm exec wrangler login
+pnpm exec wrangler d1 create defifou   # database_id → wrangler.jsonc
+pnpm exec pushforge vapid              # clé publique → wrangler.jsonc, clé privée → secret
 pnpm db:migrate:remote
-pnpm run deploy
+pnpm run deploy                        # affiche l'adresse de l'instance
+pnpm exec wrangler secret put BETTER_AUTH_SECRET     # + BETTER_AUTH_URL, VAPID_PRIVATE_JWK, SIGNUP_ALLOWED_EMAILS
 ```
-
-Déploiement continu : la CI déploie `main` quand la variable `DEPLOY_ENABLED=true` et les secrets
-`CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` sont définis sur le dépôt GitHub.
 
 ## Contribuer
 

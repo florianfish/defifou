@@ -6,6 +6,8 @@
   "main": "@tanstack/react-start/server-entry",
   "observability": { "enabled": true },
   "upload_source_maps": true,
+  // Pour votre propre instance, remplacez VAPID_PUBLIC_KEY, VAPID_CONTACT et database_id
+  // (voir docs/auto-hebergement.md).
   "vars": {
     // Clé publique VAPID (non secrète). Secrets : BETTER_AUTH_SECRET, BETTER_AUTH_URL, VAPID_PRIVATE_JWK, SIGNUP_ALLOWED_EMAILS
     "VAPID_PUBLIC_KEY": "BBv-979CWOrjHtBnwrBagsuiDFNOFk11dEwQdjYMwfMI60ooNSb_b5sUDe7zcFSadKPVvnhy91NfVbuburxSANc",
