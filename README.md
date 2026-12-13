@@ -159,9 +159,12 @@ couverte par les tests. Les conventions du projet sont dans [CLAUDE.md](./CLAUDE
 
 ## 🤝 Contribuer
 
-Les contributions sont les bienvenues, et pas seulement du code : un défi qui marche bien chez vous peut aider
-d'autres familles ([suggérer un défi](https://github.com/yoanbernabeu/defifou/issues/new?template=challenge.yml)),
-une traduction, un retour d'usage…
+Le projet fonctionne en **« issue first »** : toutes les contributions passent par les
+[issues](https://github.com/yoanbernabeu/defifou/issues/new/choose), et le code est écrit par le mainteneur.
+Les pull requests externes sont fermées automatiquement.
+
+Et pas besoin de coder pour aider : un bug, une idée, un retour d'usage, ou un défi qui marche bien chez vous
+et peut aider d'autres familles ([suggérer un défi](https://github.com/yoanbernabeu/defifou/issues/new?template=challenge.yml)).
 
 Voir [CONTRIBUTING.md](./CONTRIBUTING.md) et le [code de conduite](./CODE_OF_CONDUCT.md). Pour une faille de
 sécurité, suivez [SECURITY.md](./SECURITY.md) plutôt que d'ouvrir une issue.

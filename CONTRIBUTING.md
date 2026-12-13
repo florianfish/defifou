@@ -1,28 +1,42 @@
 # Contribuer à Défi Fou
 
-Merci de votre intérêt ! Les contributions sont les bienvenues : corrections, traductions, défis pour la
-bibliothèque, idées.
+Merci de votre intérêt ! Défi Fou fonctionne en **« issue first »** : toutes les contributions passent par
+les issues, et le code est écrit par le mainteneur.
 
-## Avant de commencer
+> **Les pull requests sont réservées au mainteneur.** Une pull request ouverte par quelqu'un d'autre est
+> fermée automatiquement, même si elle est très bien faite. Ouvrez plutôt une issue : c'est là que votre
+> idée sera prise en compte.
 
-- Merci de respecter le [code de conduite](./CODE_OF_CONDUCT.md).
-- Pour un changement important, ouvrez d'abord une issue pour en discuter.
-- Le produit est décrit dans [`PRD.md`](./PRD.md) et l'avancement dans [`PLAN.md`](./PLAN.md).
-- Les conventions du code (architecture, langue, UI) sont dans [`CLAUDE.md`](./CLAUDE.md).
+## Comment contribuer
 
-## En bref
+[Ouvrez une issue](https://github.com/yoanbernabeu/defifou/issues/new/choose) avec l'un des modèles :
 
-- **UI, commentaires et docs en français**, identifiants de code en anglais.
-- Tous les textes de l'UI passent par Paraglide (`messages/fr.json`, puis `messages/en.json`).
-- `src/core/` reste de la logique pure, testée avec Vitest.
-- Pas d'analytics ni de service tiers côté client : l'app est utilisée par des mineurs.
-- Le Worker doit rester sous 2,5 Mio compressés (`pnpm size`) : évitez les dépendances lourdes.
-- Commits en anglais, à l'impératif, préfixés par un type : `feat: …`, `fix: …`, `docs: …`.
+- 🐛 **Signaler un bug** : ce qui se passe, comment le reproduire, sur quel appareil.
+- 💡 **Proposer une idée** : le besoin du quotidien d'abord, la solution ensuite.
+- 🎯 **Suggérer un défi pour la bibliothèque** : un défi qui marche bien chez vous peut aider d'autres
+  familles.
 
-## Vérifier avant d'ouvrir une pull request
+Les retours d'usage comptent autant que le code : ce qui aide votre enfant, ce qui le bloque, ce qui
+vous fait perdre du temps. Les traductions et les corrections de texte passent aussi par une issue.
 
-```bash
-pnpm lint && pnpm typecheck && pnpm test && pnpm build
-```
+Avant d'ouvrir une issue :
 
-En contribuant, vous acceptez que votre code soit publié sous licence [AGPL-3.0](./LICENSE).
+- cherchez si le sujet existe déjà, et ajoutez-y votre expérience plutôt que d'en créer une nouvelle ;
+- **ne publiez aucune donnée réelle d'enfant** (prénom, photo, capture avec un vrai prénom) ;
+- pour une faille de sécurité, suivez [SECURITY.md](./SECURITY.md) : jamais d'issue publique.
+
+Merci de respecter le [code de conduite](./CODE_OF_CONDUCT.md).
+
+## Ce qui se passe ensuite
+
+Le mainteneur lit chaque issue, pose des questions si besoin, puis décide si et comment l'intégrer, en
+gardant en tête les principes du projet (voir le [PRD](./PRD.md)) : encourager plutôt que punir, peu
+d'éléments par écran, pas de tracking ni de service tiers. Une idée refusée n'est pas une mauvaise idée :
+elle ne correspond simplement pas à la direction du projet.
+
+## Modifier le code chez vous
+
+La licence [AGPL-3.0](./LICENSE) vous permet de forker Défi Fou et de l'adapter à votre famille. Le guide de
+développement est dans le [README](./README.md) (section « Développement »), et les conventions du code dans
+[CLAUDE.md](./CLAUDE.md). Si votre modification peut servir à tout le monde, décrivez-la dans une issue,
+avec un lien vers votre fork si vous le souhaitez.
