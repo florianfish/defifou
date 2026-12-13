@@ -19,7 +19,7 @@ const bonus = (id: string, at: number, day: string): Activity => ({
   day,
   points: 10,
   reason: null,
-  parentName: 'Yoan',
+  parentName: 'Claire',
 })
 const screen = (id: string, at: number, day: string): Activity => ({
   kind: 'screen',

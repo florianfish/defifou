@@ -23,7 +23,7 @@ La **phase 2** (moteur pur) peut avancer **en parallèle** des phases 1 et 3.
 
 ## Phase 0 — Spike technique ✅ VALIDÉE (12/12/2026)
 
-Le spike est dans `spike/` et déployé sur `https://defifou-spike.<compte>.workers.dev/spike`.
+Le spike a été mené dans un Worker jetable, retiré depuis.
 
 - [x] TanStack Start 1.170 (Vite 8, React 19) déployé nativement sur Workers.
 - [x] D1 et Drizzle : migrations générées par `drizzle-kit`, appliquées par `wrangler d1 migrations apply` en local et en distant.
@@ -45,7 +45,7 @@ Le spike est dans `spike/` et déployé sur `https://defifou-spike.<compte>.work
 - [x] Initialiser le dépôt git, la licence AGPL-3.0, un README minimal et un `CLAUDE.md` (conventions).
 - [x] Mettre en place l'outillage : pnpm, TypeScript strict, Biome, Vitest.
 - [x] Ajouter la CI GitHub Actions : lint, typecheck, tests, build, avec un déploiement automatique sur `main` (Wrangler).
-- [x] Créer les environnements `local` (D1 local, `.dev.vars`) et `prod` (`https://defifou.<compte>.workers.dev`, D1 `defifou`), avec les secrets VAPID, Better Auth et `SIGNUP_ALLOWED_EMAILS`.
+- [x] Créer les environnements `local` (D1 local, `.dev.vars`) et `prod` (Worker `defifou`, D1 `defifou`), avec les secrets VAPID, Better Auth et `SIGNUP_ALLOWED_EMAILS`.
 - [x] Fermer l'inscription par défaut : liste autorisée (secret `SIGNUP_ALLOWED_EMAILS`) ou invitation de co-parent en cours.
 - [x] Installer Tailwind v4 et shadcn/ui, et poser les tokens de design (couleurs vives mais sobres, grandes zones tactiles).
 - [x] Mettre en place le layout PWA : reprendre le manifest et `sw.js` du spike, les icônes, et un écran hors ligne qui indique « Connexion requise ».

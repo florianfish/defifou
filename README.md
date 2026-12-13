@@ -66,6 +66,11 @@ pnpm run deploy
 Déploiement continu : la CI déploie `main` quand la variable `DEPLOY_ENABLED=true` et les secrets
 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` sont définis sur le dépôt GitHub.
 
+## Contribuer
+
+Les contributions sont les bienvenues : voir [CONTRIBUTING.md](./CONTRIBUTING.md).
+Pour signaler une faille de sécurité, suivre [SECURITY.md](./SECURITY.md) plutôt qu'ouvrir une issue.
+
 ## Licence
 
 [AGPL-3.0](./LICENSE). Vous pouvez l'utiliser, la modifier et l'héberger librement ; si vous proposez une
