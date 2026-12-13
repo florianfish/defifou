@@ -3,9 +3,8 @@
 Merci de votre intérêt ! Défi Fou fonctionne en **« issue first »** : toutes les contributions passent par
 les issues, et le code est écrit par le mainteneur.
 
-> **Les pull requests sont réservées au mainteneur.** Une pull request ouverte par quelqu'un d'autre est
-> fermée automatiquement, même si elle est très bien faite. Ouvrez plutôt une issue : c'est là que votre
-> idée sera prise en compte.
+> **Les pull requests sont réservées au mainteneur** : le dépôt n'accepte pas de pull request venant de
+> l'extérieur. Ouvrez plutôt une issue, c'est là que votre idée sera prise en compte.
 
 ## Comment contribuer
 
