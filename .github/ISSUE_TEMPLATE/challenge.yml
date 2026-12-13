@@ -1,0 +1,47 @@
+name: 🎯 Suggérer un défi pour la bibliothèque
+description: Un défi qui marche bien chez vous et qui pourrait aider d'autres familles.
+labels: [bibliothèque]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Intitulé du défi
+      description: À la première personne, court et concret.
+      placeholder: Je range ma chambre en 10 minutes
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Thème
+      options:
+        - Matin
+        - Soir
+        - Hygiène
+        - Chambre
+        - École
+        - Autonomie
+        - Famille
+        - Émotions
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulté
+      options:
+        - Facile
+        - Moyen
+        - Difficile
+    validations:
+      required: true
+  - type: input
+    id: recurrence
+    attributes:
+      label: Fréquence conseillée
+      placeholder: tous les jours, les jours d'école, 3 fois par semaine…
+  - type: textarea
+    id: tip
+    attributes:
+      label: Astuce pour les parents
+      description: Ce qui aide l'enfant à réussir ce défi.

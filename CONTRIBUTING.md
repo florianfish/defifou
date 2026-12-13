@@ -5,6 +5,7 @@ bibliothèque, idées.
 
 ## Avant de commencer
 
+- Merci de respecter le [code de conduite](./CODE_OF_CONDUCT.md).
 - Pour un changement important, ouvrez d'abord une issue pour en discuter.
 - Le produit est décrit dans [`PRD.md`](./PRD.md) et l'avancement dans [`PLAN.md`](./PLAN.md).
 - Les conventions du code (architecture, langue, UI) sont dans [`CLAUDE.md`](./CLAUDE.md).

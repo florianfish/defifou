@@ -1,0 +1,26 @@
+name: 💡 Proposer une idée
+description: Une fonctionnalité ou une amélioration.
+labels: [idée]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Quel besoin ?
+      description: Quelle situation du quotidien, côté enfant ou parent, cette idée améliorerait-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Ce que vous imaginez
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Autres pistes envisagées
+  - type: markdown
+    attributes:
+      value: |
+        Pensez aux principes du projet (voir le PRD) : encourager plutôt que punir, peu d'éléments par écran,
+        pas de tracking ni de service tiers.

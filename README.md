@@ -68,7 +68,8 @@ Déploiement continu : la CI déploie `main` quand la variable `DEPLOY_ENABLED=t
 
 ## Contribuer
 
-Les contributions sont les bienvenues : voir [CONTRIBUTING.md](./CONTRIBUTING.md).
+Les contributions sont les bienvenues : voir [CONTRIBUTING.md](./CONTRIBUTING.md) et le
+[code de conduite](./CODE_OF_CONDUCT.md).
 Pour signaler une faille de sécurité, suivre [SECURITY.md](./SECURITY.md) plutôt qu'ouvrir une issue.
 
 ## Licence

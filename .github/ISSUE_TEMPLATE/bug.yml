@@ -1,0 +1,56 @@
+name: 🐛 Signaler un bug
+description: Quelque chose ne fonctionne pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler ce problème !
+        ⚠️ **Ne mettez aucune donnée réelle d'enfant** (prénom, photo, capture avec un vrai prénom) : floutez ou
+        remplacez-les.
+  - type: textarea
+    id: description
+    attributes:
+      label: Que se passe-t-il ?
+      description: Décrivez le problème en quelques phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Côté parent, ouvrir…
+        2. Côté enfant, appuyer sur…
+        3. Voir…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportement attendu
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Espace concerné
+      options:
+        - Parent
+        - Enfant
+        - Les deux
+        - Installation ou déploiement
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Appareil et navigateur
+      placeholder: iPad, Safari, app installée sur l'écran d'accueil
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Captures ou informations complémentaires
+      description: Captures d'écran, messages d'erreur, version (commit) de votre instance…
