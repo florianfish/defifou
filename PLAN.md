@@ -237,9 +237,9 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
   - aucune donnée analytique tierce ;
   - page « Confidentialité ».
 - [ ] Auto-hébergement : `Dockerfile` (serveur Node de TanStack Start et SQLite fichier via Drizzle), `docker-compose.yml`, guide Cloudflare Tunnel.
-- [ ] Documentation :
-  - README (captures, installation sur Cloudflare en 5 étapes) ;
-  - CONTRIBUTING.
+- [x] Documentation :
+  - README (captures, installation sur Cloudflare) et guide `docs/auto-hebergement.md` ;
+  - CONTRIBUTING, code de conduite, politique de sécurité, modèles d'issues et de PR.
 - [ ] Tests de bout en bout (Playwright) sur trois parcours :
   - mise en place du foyer ;
   - déclaration puis validation ;
