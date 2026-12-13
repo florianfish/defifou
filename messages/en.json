@@ -96,6 +96,7 @@
   "settings_difficulty_hard": "Hard",
   "settings_error_number": "Enter a whole number.",
   "settings_error_range": "Between 0 and {max}.",
+  "settings_version": "Défi Fou {version}",
   "invite_section_title": "Co-parent",
   "invite_section_intro": "Invite the other parent: they'll be able to manage and approve challenges too.",
   "invite_email_label": "Co-parent's email",

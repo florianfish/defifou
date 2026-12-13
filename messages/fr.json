@@ -96,6 +96,7 @@
   "settings_difficulty_hard": "Difficile",
   "settings_error_number": "Saisis un nombre entier.",
   "settings_error_range": "Entre 0 et {max}.",
+  "settings_version": "Défi Fou {version}",
   "invite_section_title": "Co-parent",
   "invite_section_intro": "Invite l'autre parent : il pourra lui aussi gérer et valider les défis.",
   "invite_email_label": "E-mail du co-parent",

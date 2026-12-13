@@ -13,6 +13,11 @@ import { householdQuery, invitationsQuery } from '#/lib/queries'
 import { m } from '#/paraglide/messages'
 import { resetSettings, updateCalibration, updateHousehold } from '#/server/household'
 
+/** « v0.1.0 (abc1234) » : la version de l'instance, à citer dans un signalement de bug. */
+function appVersion(): string {
+  return __APP_COMMIT__ ? `v${__APP_VERSION__} (${__APP_COMMIT__})` : `v${__APP_VERSION__}`
+}
+
 export const Route = createFileRoute('/parent/reglages')({
   loader: ({ context }) =>
     Promise.all([
@@ -96,6 +101,10 @@ function SettingsPage() {
         <p className="text-sm text-muted-foreground">{m.invite_section_intro()}</p>
         <InviteSection />
       </Section>
+
+      <p className="text-center text-xs text-muted-foreground">
+        {m.settings_version({ version: appVersion() })}
+      </p>
     </>
   )
 }
