@@ -49,8 +49,14 @@ body:
       placeholder: iPad, Safari, app installée sur l'écran d'accueil
     validations:
       required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Affichée en bas des Réglages du foyer.
+      placeholder: v0.1.0 (abc1234)
   - type: textarea
     id: extra
     attributes:
       label: Captures ou informations complémentaires
-      description: Captures d'écran, messages d'erreur, version (commit) de votre instance…
+      description: Captures d'écran, messages d'erreur…

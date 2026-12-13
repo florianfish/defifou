@@ -17,12 +17,17 @@ et même plusieurs.
 ```bash
 git clone https://github.com/yoanbernabeu/defifou.git
 cd defifou
+git switch -C main "$(git describe --tags --abbrev=0)"   # se placer sur la dernière release
 pnpm install
 pnpm exec wrangler login        # ouvre le navigateur pour autoriser Wrangler sur votre compte
 ```
 
+Installez toujours une **release** : la branche `main` du dépôt avance au fil du développement, les
+releases sont les versions stables. La liste et les nouveautés sont sur la
+[page des releases](https://github.com/yoanbernabeu/defifou/releases).
+
 > Si vous comptez activer le déploiement automatique (étape 6), **forkez** d'abord le dépôt sur GitHub et
-> clonez votre fork.
+> clonez votre fork à la place.
 
 ## 2. Créer la base de données
 
@@ -55,6 +60,13 @@ Dans `wrangler.jsonc`, section `vars` :
   services push l'utilisent pour vous joindre en cas de problème.
 
 Gardez la **clé privée (JWK)** sous la main pour l'étape 5. Ne la commitez jamais.
+
+Enregistrez vos valeurs dans git : elles ne sont pas secrètes, et les mises à jour pourront ainsi les
+conserver.
+
+```bash
+git commit -am "chore: configure my instance"
+```
 
 ## 4. Premier déploiement
 
@@ -105,8 +117,13 @@ Ouvrez votre adresse : c'est prêt.
 
 Avec un fork sur GitHub, chaque push sur `main` peut vérifier puis déployer l'application.
 
-1. Commitez vos modifications de `wrangler.jsonc` (`database_id`, `VAPID_PUBLIC_KEY`, `VAPID_CONTACT`) : ces
-   valeurs ne sont pas secrètes.
+1. Envoyez votre branche sur votre fork. La première fois, il faut forcer, pour que votre fork parte de la
+   release avec vos réglages :
+
+   ```bash
+   git push --force origin main
+   ```
+
 2. Dans Cloudflare, **My Profile → API Tokens → Create Token**, modèle « Edit Cloudflare Workers », puis
    ajoutez la permission **Account › D1 › Edit**.
 3. Dans votre fork, **Settings → Secrets and variables → Actions** :
@@ -118,15 +135,27 @@ Les secrets de l'étape 5 restent stockés chez Cloudflare : inutile de les redo
 
 ## Mettre à jour
 
+Pour être prévenu des nouvelles versions : sur GitHub, **Watch → Custom → Releases**.
+
+Lisez d'abord les notes de la release : la section « À faire pour mettre à jour » signale une éventuelle
+étape en plus (nouveau secret, réglage à changer…). Puis, en remplaçant `v0.2.0` par la nouvelle version :
+
 ```bash
-git pull                      # ou « Sync fork » sur GitHub
+git fetch --tags https://github.com/yoanbernabeu/defifou.git
+git merge v0.2.0
 pnpm install
 pnpm db:migrate:remote        # applique les nouvelles migrations, s'il y en a
 pnpm run deploy
 ```
 
-Avec le déploiement automatique, synchroniser le fork suffit. Si `wrangler.jsonc` a changé en amont, gardez
-vos propres valeurs lors de la fusion.
+Avec le déploiement automatique, remplacez les trois dernières commandes par `git push` : la CI applique les
+migrations et déploie. N'utilisez pas le bouton « Sync fork » de GitHub, qui récupère `main` et non la
+dernière release.
+
+Si `wrangler.jsonc` a changé dans la nouvelle version, git peut signaler un conflit : gardez vos propres
+valeurs (`database_id`, `VAPID_PUBLIC_KEY`, `VAPID_CONTACT`) et prenez le reste de la nouvelle version.
+
+La version installée est affichée en bas des **Réglages du foyer**.
 
 ## Sauvegarder
 

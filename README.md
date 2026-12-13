@@ -96,6 +96,7 @@ famille. Comptez une vingtaine de minutes, sans serveur à gérer.
 
 ```bash
 git clone https://github.com/yoanbernabeu/defifou.git && cd defifou
+git switch -C main "$(git describe --tags --abbrev=0)"   # la dernière release
 pnpm install && pnpm exec wrangler login
 pnpm exec wrangler d1 create defifou   # database_id → wrangler.jsonc
 pnpm exec pushforge vapid              # clé publique → wrangler.jsonc, clé privée → secret
@@ -106,7 +107,7 @@ pnpm exec wrangler secret put BETTER_AUTH_SECRET     # + BETTER_AUTH_URL, VAPID_
 
 👉 **Le guide pas à pas est dans [docs/auto-hebergement.md](./docs/auto-hebergement.md)** : chaque valeur à
 remplacer, les premiers pas dans l'app, le déploiement automatique depuis un fork, les mises à jour et les
-sauvegardes.
+sauvegardes. Les nouveautés de chaque version sont sur la [page des releases](https://github.com/yoanbernabeu/defifou/releases).
 
 ## 🚧 Où en est le projet
 

@@ -241,6 +241,8 @@ Le code est **pur et déterministe**, sans I/O. Toutes les règles du PRD (§4) 
   - README (captures, installation sur Cloudflare) et guide `docs/auto-hebergement.md` ;
   - CONTRIBUTING (« issue first », PR réservées aux collaborateurs dans les réglages GitHub), code de
     conduite, politique de sécurité, modèles d'issues.
+- [x] Releases : première version publique v0.1.0, version affichée en bas des réglages du foyer, guide
+  d'auto-hébergement basé sur les releases.
 - [ ] Tests de bout en bout (Playwright) sur trois parcours :
   - mise en place du foyer ;
   - déclaration puis validation ;
