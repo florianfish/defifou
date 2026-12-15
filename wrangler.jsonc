@@ -10,8 +10,8 @@
   // (voir docs/auto-hebergement.md).
   "vars": {
     // Clé publique VAPID (non secrète). Secrets : BETTER_AUTH_SECRET, BETTER_AUTH_URL, VAPID_PRIVATE_JWK, SIGNUP_ALLOWED_EMAILS
-    "VAPID_PUBLIC_KEY": "BBv-979CWOrjHtBnwrBagsuiDFNOFk11dEwQdjYMwfMI60ooNSb_b5sUDe7zcFSadKPVvnhy91NfVbuburxSANc",
-    "VAPID_CONTACT": "https://github.com/yoanbernabeu/defifou"
+    "VAPID_PUBLIC_KEY": "BHqOhv5gJ4lWsgBgNoO6C1gZLqnAutfmaB3crCO3O84KE-AXdSYf1O762YcHIE_vY_N7cUVxbrMooxU0-u-vnjY",
+    "VAPID_CONTACT": "https://github.com/florianfish/defifou"
     // Secret SIGNUP_ALLOWED_EMAILS : e-mails autorisés à s'inscrire, séparés par des virgules
     // (absent ou vide = personne, * = ouvert). En secret pour ne pas versionner d'adresses.
   },
@@ -19,7 +19,7 @@
     {
       "binding": "DB",
       "database_name": "defifou",
-      "database_id": "d13d4a31-093f-4719-a739-d42bf6fd0c37",
+      "database_id": "e63233fc-e90b-4852-99e7-fa53ba0c553f",
       "migrations_dir": "drizzle"
     }
   ]
